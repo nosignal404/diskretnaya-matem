@@ -1,0 +1,2971 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>МЛжДМ — Подготовка к экзамену (300 вопросов) | ИП-25-1к, ИП-25-1р</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- KaTeX для рендеринга математических формул, логических символов и матриц -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Таблицы истинности внутри вопросов */
+        .truth-table {
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.9rem;
+            background: transparent;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .truth-table th, .truth-table td {
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            padding: 5px 12px;
+            text-align: center;
+        }
+        .truth-table th {
+            font-weight: 600;
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+        /* Анимации и iOS Safari совместимость */
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        button, label {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        .katex-display {
+            margin: 0.5em 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        .katex {
+            font-size: 1.05em;
+        }
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.45);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col antialiased">
+
+    <!-- Верхняя панель навигации -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+                    ∀∃
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight">МЛжДМ Тренажер</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">ИП-25-1к, ИП-25-1р • 300 вопросов</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Переключатель перемешивания вариантов -->
+                <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium" title="Перемешивать варианты ответов A-E случайным образом">
+                    <input type="checkbox" id="shuffleOptionsToggle" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" checked onchange="toggleShuffleOptions(this.checked)">
+                    <span class="hidden sm:inline">Перемешивать ответы</span>
+                    <span class="sm:hidden">Микс A-E</span>
+                </label>
+
+                <!-- Переключатель темы -->
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Сменить тему" aria-label="Сменить тему">
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контейнер -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- ЭКРАН 1: ГЛАВНОЕ МЕНЮ -->
+        <section id="homeView" class="fade-in space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-2">
+                            <span>Проф. Муратов А.С. • 2026 ж.</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold">Математикалық логика және дискретті математика</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                            База из 300 экзаменационных вопросов (Қаз / Рус) для групп ИП-25-1к, ИП-25-1р. Исходный верный ответ «a)» автоматически перемешивается.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button id="globalMistakesBtn" onclick="startGlobalMistakes()" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 font-medium text-sm hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors">
+                            Работа над ошибками (<span id="globalMistakesCount">0</span>)
+                        </button>
+                        <button onclick="openResetModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            Сбросить прогресс
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Общий прогресс по всем 300 вопросам -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+                        <span class="font-medium text-slate-600 dark:text-slate-400">Общий прогресс освоения базы:</span>
+                        <span class="font-bold text-indigo-600 dark:text-indigo-400"><span id="overallMasteredCount">0</span> / 300 (<span id="overallMasteredPercent">0%</span>)</span>
+                    </div>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div id="overallProgressBar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7-й режим: Экзаменационный марафон (Все 300 вопросов) -->
+            <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">
+                        <span>★ Итоговый экзамен</span>
+                    </div>
+                    <h3 class="text-xl font-bold">Экзаменационный марафон (Все 300 вопросов)</h3>
+                    <p class="text-indigo-100 text-sm">Все 300 вопросов перемешиваются в случайном порядке при каждом запуске (алгоритм Фишера-Йейтса).</p>
+                </div>
+                <button onclick="startSection(6)" class="w-full sm:w-auto px-6 py-3 bg-white text-indigo-700 font-bold rounded-xl shadow hover:bg-indigo-50 transition-all shrink-0 text-center">
+                    Запустить рандом (300)
+                </button>
+            </div>
+
+            <!-- Сетка из 6 разделов по 50 вопросов -->
+            <div>
+                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300 mb-3">Тематические разделы (по 50 вопросов)</h3>
+                <div id="sectionsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Генерируется через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 2: ТЕСТИРОВАНИЕ -->
+        <section id="quizView" class="hidden fade-in space-y-5">
+            <!-- Верхняя панель теста -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="goHome()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="На главную">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    </button>
+                    <div>
+                        <h2 id="quizSectionTitle" class="font-bold text-base sm:text-lg">Раздел 1</h2>
+                        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                            <span>Вопрос <strong id="currentQuestionNum" class="text-slate-800 dark:text-slate-200">1</strong> из <strong id="totalQuestionsNum">50</strong></span>
+                            <span class="text-emerald-600 dark:text-emerald-400 font-medium">✓ <span id="statCorrect">0</span></span>
+                            <span class="text-rose-600 dark:text-rose-400 font-medium">✕ <span id="statWrong">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="shuffleCurrentSection()" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors flex items-center gap-1.5" title="Перемешать порядок вопросов">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        <span>Перемешать вопросы</span>
+                    </button>
+                    <button onclick="resetCurrentSection()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Сбросить ответы раздела">
+                        Сброс
+                    </button>
+                </div>
+            </div>
+
+            <!-- Прогресс-бар -->
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div id="quizProgressBar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Карточка вопроса -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="originalQuestionBadge" class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        Вопрос №1
+                    </span>
+                    <span class="hidden sm:inline text-xs text-slate-400">Клавиши: 1–5 (выбор), → (далее)</span>
+                </div>
+
+                <!-- Текст вопроса (Каз + Рус + Таблицы истинности / Матрицы) -->
+                <div id="questionTextContainer" class="space-y-3 text-base sm:text-lg leading-relaxed"></div>
+
+                <!-- Варианты ответов -->
+                <div id="optionsContainer" class="space-y-3 pt-2"></div>
+
+                <!-- Навигация внизу карточки -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                    <button id="prevQuestionBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium text-sm hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors">
+                        ← Назад
+                    </button>
+
+                    <button id="finishSectionBtn" onclick="showSummary()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-medium text-sm hover:bg-emerald-700 transition-colors hidden">
+                        Завершить и итоги
+                    </button>
+
+                    <button id="nextQuestionBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-700 transition-colors">
+                        Следующий вопрос →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сворачиваемая навигационная сетка по вопросам -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between cursor-pointer select-none" onclick="toggleNavGridCollapse()">
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Навигация по вопросам</h3>
+                        <svg id="navChevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-slate-500">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Верно</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Ошибка</span>
+                    </div>
+                </div>
+                <div id="questionNavGrid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-12 gap-1.5 max-h-48 overflow-y-auto pr-1 mt-3"></div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 3: ИТОГИ РАЗДЕЛА -->
+        <section id="summaryView" class="hidden fade-in space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-4">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto text-2xl font-bold">
+                    <span id="summaryPercent">0%</span>
+                </div>
+                <h2 id="summaryTitle" class="text-2xl font-bold">Результаты раздела</h2>
+                <p id="summarySubtitle" class="text-slate-600 dark:text-slate-400 text-sm">Вы ответили на 0 из 50 вопросов</p>
+
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                        <div class="text-xs text-slate-500">Всего</div>
+                        <div id="sumTotal" class="text-lg font-bold">50</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400">
+                        <div class="text-xs">Верно</div>
+                        <div id="sumCorrect" class="text-lg font-bold">0</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400">
+                        <div class="text-xs">Ошибки</div>
+                        <div id="sumWrong" class="text-lg font-bold">0</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 pt-4">
+                    <button onclick="goHome()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-medium text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        К списку разделов
+                    </button>
+                    <button id="practiceSectionMistakesBtn" onclick="practiceSectionMistakes()" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white font-medium text-sm hover:bg-rose-700 transition-colors hidden">
+                        Работа над ошибками
+                    </button>
+                    <button onclick="restartCurrentSection()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-700 transition-colors">
+                        Пройти заново (рандом)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Разбор ошибок -->
+            <div id="mistakesReviewContainer" class="space-y-4 hidden">
+                <h3 class="text-lg font-bold">Разбор допущенных ошибок</h3>
+                <div id="mistakesList" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Модальное окно подтверждения сброса -->
+    <div id="resetModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+            <h3 class="text-lg font-bold">Сбросить весь прогресс?</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Все сохраненные ответы и статистика по всем 300 вопросам МЛжДМ будут очищены.</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium">Отмена</button>
+                <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-medium hover:bg-rose-700">Сбросить</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // =========================================================================
+    // ПОЛНАЯ БАЗА ДАННЫХ ВСЕХ 300 ВОПРОСОВ ПО ДИСЦИПЛИНЕ «МЛжДМ» (2026 г.)
+    // Первый элемент массива options (индекс 0) ВСЕГДА является исходным правильным ответом a).
+    // =========================================================================
+    const QUESTIONS_DB = [
+        // --- РАЗДЕЛ 1: Вопросы 1–50 (Теория множеств и основы комбинаторики) ---
+        { id: 1, kz: "Жиын дегеніміз не?", ru: "Что такое множество?", options: [
+            "белгілі бір ортақ қасиеті бар элементтер тобы / совокупность элементов, обладающих некоторым общим свойством",
+            "бірдей сандар тобы / группа одинаковых чисел",
+            "бос орындар жиынтығы / совокупность пустых мест",
+            "теңдіктер тізбегі / последовательность равенств",
+            "элементтері болмайтын құрылым / структура без элементов"
+        ]},
+        { id: 2, kz: "Төмендегі жазбалардың қайсысы $a$ элементінің $A$ жиынына тиісті екенін білдіреді?", ru: "Какая из нижеприведённых записей означает, что элемент $a$ принадлежит множеству $A$?", options: [
+            "$a \\in A$",
+            "$a \\subset A$",
+            "$a \\notin A$",
+            "$a = A$",
+            "$A \\in a$"
+        ]},
+        { id: 3, kz: "Ешқандай элементі жоқ жиын қалай аталады?", ru: "Как называется множество, не содержащее ни одного элемента?", options: [
+            "бос жиын / пустое множество",
+            "шексіз жиын / бесконечное множество",
+            "әмбебап жиын / универсальное множество",
+            "ішкі жиын / подмножество",
+            "бірігу жиыны / объединение множеств"
+        ]},
+        { id: 4, kz: "Бос жиын қандай таңбамен белгіленеді?", ru: "Каким символом обозначается пустое множество?", options: [
+            "$\\emptyset$",
+            "$\\infty$",
+            "$U$",
+            "$\\cap$",
+            "$\\cup$"
+        ]},
+        { id: 5, kz: "Егер $A$ жиынының әрбір элементі $B$ жиынының да элементі болса, онда $A$ жиыны $B$ жиынының несі болады?", ru: "Если каждый элемент множества $A$ является также элементом множества $B$, то чем является множество $A$ для множества $B$?", options: [
+            "ішкі жиыны / подмножеством",
+            "бірігуі / объединением",
+            "қиылысуы / пересечением",
+            "толықтауышы / дополнением",
+            "айырмасы / разностью"
+        ]},
+        { id: 6, kz: "$A$ және $B$ жиындарының бірігуі деп нені айтады?", ru: "Что называется объединением множеств $A$ и $B$?", options: [
+            "$A$ немесе $B$ жиынының кемінде біреуіне тиісті барлық элементтерден тұратын жиын / множество, состоящее из всех элементов, принадлежащих хотя бы одному из множеств $A$ или $B$",
+            "тек $A$ жиынына тиісті элементтер / элементы, принадлежащие только множеству $A$",
+            "тек $B$ жиынына тиісті элементтер / элементы, принадлежащие только множеству $B$",
+            "$A$ мен $B$-ға ортақ элементтер жиыны / множество общих элементов $A$ и $B$",
+            "$A$-да бар, бірақ $B$-да жоқ элементтер / элементы, содержащиеся в $A$, но отсутствующие в $B$"
+        ]},
+        { id: 7, kz: "$A$ және $B$ жиындарының қиылысуы қалай белгіленеді?", ru: "Как обозначается пересечение множеств $A$ и $B$?", options: [
+            "$A \\cap B$",
+            "$A \\cup B$",
+            "$A \\setminus B$",
+            "$A \\subset B$",
+            "$A \\times B$"
+        ]},
+        { id: 8, kz: "Егер $A = \\{1, 2, 3\\}$ және $B = \\{3, 4, 5\\}$ болса, $A \\cup B$ неге тең?", ru: "Если $A = \\{1, 2, 3\\}$ и $B = \\{3, 4, 5\\}$, чему равно $A \\cup B$?", options: [
+            "$\\{1, 2, 3, 4, 5\\}$",
+            "$\\{3\\}$",
+            "$\\{1, 2\\}$",
+            "$\\{4, 5\\}$",
+            "$\\emptyset$"
+        ]},
+        { id: 9, kz: "Егер $A = \\{1, 2, 3\\}$ және $B = \\{3, 4, 5\\}$ болса, $A \\cap B$ неге тең?", ru: "Если $A = \\{1, 2, 3\\}$ и $B = \\{3, 4, 5\\}$, чему равно $A \\cap B$?", options: [
+            "$\\{3\\}$",
+            "$\\{1, 2, 3, 4, 5\\}$",
+            "$\\{1, 2\\}$",
+            "$\\{4, 5\\}$",
+            "$\\emptyset$"
+        ]},
+        { id: 10, kz: "$A$ және $B$ жиындарының айырмасы ($A \\setminus B$) деп нені айтады?", ru: "Что называется разностью множеств $A$ и $B$ ($A \\setminus B$)?", options: [
+            "$A$ жиынына тиісті, бірақ $B$ жиынына тиісті емес элементтер жиыны / множество элементов, принадлежащих $A$, но не принадлежащих $B$",
+            "$A$ және $B$ жиындарының ортақ элементтері / общие элементы множеств $A$ и $B$",
+            "$A$ және $B$ жиындарының барлық элементтері / все элементы множеств $A$ и $B$",
+            "$B$ жиынына тиісті, бірақ $A$ жиынына тиісті емес элементтер / элементы, принадлежащие $B$, но не принадлежащие $A$",
+            "бос жиын / пустое множество"
+        ]},
+        { id: 11, kz: "Егер $A = \\{2, 4, 6, 8\\}$ және $B = \\{4, 8, 10\\}$ болса, $A \\setminus B$ неге тең?", ru: "Если $A = \\{2, 4, 6, 8\\}$ и $B = \\{4, 8, 10\\}$, чему равно $A \\setminus B$?", options: [
+            "$\\{2, 6\\}$",
+            "$\\{4, 8\\}$",
+            "$\\{10\\}$",
+            "$\\{2, 4, 6, 8, 10\\}$",
+            "$\\emptyset$"
+        ]},
+        { id: 12, kz: "Жалпыға ортақ (әмбебап) жиын қалай белгіленеді?", ru: "Как обозначается универсальное множество?", options: [
+            "$U$",
+            "$\\emptyset$",
+            "$N$",
+            "$Z$",
+            "$Q$"
+        ]},
+        { id: 13, kz: "$A$ жиынының толықтауышы ($\\overline{A}$) деп нені айтады?", ru: "Что называется дополнением множества $A$ ($\\overline{A}$)?", options: [
+            "$U \\setminus A$",
+            "$A \\cup U$",
+            "$A \\cap U$",
+            "$A \\setminus U$",
+            "$\\emptyset$"
+        ]},
+        { id: 14, kz: "Егер $A$ жиынында $n$ элемент болса, оның барлық ішкі жиындарының саны нешеге тең?", ru: "Если множество $A$ содержит $n$ элементов, чему равно количество всех его подмножеств?", options: [
+            "$2^n$",
+            "$n^2$",
+            "$2n$",
+            "$n!$",
+            "$n+1$"
+        ]},
+        { id: 15, kz: "Егер $A = \\{a, b, c\\}$ болса, $A$ жиынының ішкі жиындарының саны нешеу?", ru: "Если $A = \\{a, b, c\\}$, сколько подмножеств имеет множество $A$?", options: [
+            "8",
+            "6",
+            "3",
+            "9",
+            "4"
+        ]},
+        { id: 16, kz: "Декарттық көбейтінді ($A \\times B$) дегеніміз не?", ru: "Что такое декартово произведение ($A \\times B$)?", options: [
+            "$a \\in A$ және $b \\in B$ болатын барлық реттелген $(a, b)$ жұптарының жиыны / множество всех упорядоченных пар $(a, b)$, где $a \\in A$ и $b \\in B$",
+            "$A$ мен $B$-ның бірігуі / объединение $A$ и $B$",
+            "$A$ мен $B$-ның қиылысуы / пересечение $A$ и $B$",
+            "$A$ мен $B$-ның айырмасы / разность $A$ и $B$",
+            "$A$ мен $B$-ның симметриялық айырмасы / симметрическая разность $A$ и $B$"
+        ]},
+        { id: 17, kz: "Егер $|A| = 3$ және $|B| = 4$ болса, $|A \\times B|$ неге тең?", ru: "Если $|A| = 3$ и $|B| = 4$, чему равно $|A \\times B|$?", options: [
+            "12",
+            "7",
+            "1",
+            "64",
+            "81"
+        ]},
+        { id: 18, kz: "Жиындардың симметриялық айырмасы ($A \\triangle B$) қалай анықталады?", ru: "Как определяется симметрическая разность множеств ($A \\triangle B$)?", options: [
+            "$(A \\setminus B) \\cup (B \\setminus A)$",
+            "$(A \\cup B) \\cap (A \\cap B)$",
+            "$A \\cap B$",
+            "$A \\cup B$",
+            "$U \\setminus (A \\cup B)$"
+        ]},
+        { id: 19, kz: "Қос терістеу заңы (жиындар үшін) қалай жазылады?", ru: "Как записывается закон двойного отрицания (для множеств)?", options: [
+            "$\\overline{\\overline{A}} = A$",
+            "$\\overline{A} = U$",
+            "$\\overline{A} = \\emptyset$",
+            "$\\overline{A} \\cup A = \\emptyset$",
+            "$\\overline{A} \\cap A = U$"
+        ]},
+        { id: 20, kz: "Жиындарға арналған де Морган заңының бірі қайсы?", ru: "Какой из законов является законом де Моргана для множеств?", options: [
+            "$\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$",
+            "$\\overline{A \\cup B} = \\overline{A} \\cup \\overline{B}$",
+            "$A \\cup B = A \\cap B$",
+            "$A \\cap (B \\cup C) = (A \\cup B) \\cap C$",
+            "$A \\setminus B = B \\setminus A$"
+        ]},
+        { id: 21, kz: "Комбинаторикадағы қосу ережесі қандай жағдайда қолданылады?", ru: "В каком случае в комбинаторике применяется правило сложения?", options: [
+            "Екі әрекет өзара үйлесімсіз (бірін-бірі жоққа шығаратын) болғанда / Когда два действия взаимно исключают друг друга (несовместны)",
+            "Әрекеттер бірінен соң бірі орындалғанда / Когда действия выполняются одно за другим",
+            "Барлық элементтер бірдей болғанда / Когда все элементы одинаковы",
+            "Элементтер қайталанбағанда ғана / Только когда элементы не повторяются",
+            "Тек жұп сандар үшін / Только для чётных чисел"
+        ]},
+        { id: 22, kz: "Комбинаторикадағы көбейту ережесі қалай тұжырымдалады?", ru: "Как формулируется правило умножения в комбинаторике?", options: [
+            "Егер $A$ объектісін $n$ тәсілмен, ал $B$ объектісін $m$ тәсілмен таңдауға болса, онда «$A$ және $B$» жұбын $n \\cdot m$ тәсілмен таңдауға болады / Если объект $A$ можно выбрать $n$ способами, а объект $B$ — $m$ способами, то пару «$A$ и $B$» можно выбрать $n \\cdot m$ способами",
+            "Жұпты $n + m$ тәсілмен таңдауға болады / Пару можно выбрать $n + m$ способами",
+            "Жұпты $n - m$ тәсілмен таңдауға болады / Пару можно выбрать $n - m$ способами",
+            "Жұпты $n^m$ тәсілмен таңдауға болады / Пару можно выбрать $n^m$ способами",
+            "Жұпты $n! / m!$ тәсілмен таңдауға болады / Пару можно выбрать $n! / m!$ способами"
+        ]},
+        { id: 23, kz: "$n$ элементтен жасалған қайталанбайтын алмастырулар санының формуласы қайсы?", ru: "Какова формула числа перестановок без повторений из $n$ элементов?", options: [
+            "$P_n = n!$",
+            "$P_n = n^2$",
+            "$P_n = 2^n$",
+            "$P_n = \\frac{n!}{2}$",
+            "$P_n = n(n-1)$"
+        ]},
+        { id: 24, kz: "$5!$ (5 факториал) неге тең?", ru: "Чему равно $5!$ (5 факториал)?", options: [
+            "120",
+            "24",
+            "60",
+            "720",
+            "25"
+        ]},
+        { id: 25, kz: "$0!$ неге тең деп қабылданған?", ru: "Чему по определению равно $0!$?", options: [
+            "1",
+            "0",
+            "$-1$",
+            "$\\infty$",
+            "анықталмаған / не определено"
+        ]},
+        { id: 26, kz: "$n$ элементтен $m$ элемент бойынша қайталанбайтын орналастырулар формуласы қайсы?", ru: "Какова формула числа размещений без повторений из $n$ элементов по $m$?", options: [
+            "$A_n^m = \\frac{n!}{(n-m)!}$",
+            "$A_n^m = \\frac{n!}{m!(n-m)!}$",
+            "$A_n^m = n^m$",
+            "$A_n^m = m!$",
+            "$A_n^m = \\frac{(n+m-1)!}{m!(n-1)!}$"
+        ]},
+        { id: 27, kz: "$n$ элементтен $m$ элемент бойынша қайталанбайтын терулер формуласы қайсы?", ru: "Какова формула числа сочетаний без повторений из $n$ элементов по $m$?", options: [
+            "$C_n^m = \\frac{n!}{m!(n-m)!}$",
+            "$C_n^m = \\frac{n!}{(n-m)!}$",
+            "$C_n^m = n^m$",
+            "$C_n^m = \\frac{n!}{m!}$",
+            "$C_n^m = n! \\cdot m!$"
+        ]},
+        { id: 28, kz: "$C_5^2$ мәнін есептеңіз.", ru: "Вычислите значение $C_5^2$.", options: [
+            "10",
+            "20",
+            "5",
+            "15",
+            "25"
+        ]},
+        { id: 29, kz: "$A_5^2$ мәнін есептеңіз.", ru: "Вычислите значение $A_5^2$.", options: [
+            "20",
+            "10",
+            "25",
+            "15",
+            "60"
+        ]},
+        { id: 30, kz: "$n$ элементтен $m$ элемент бойынша қайталанбалы орналастырулар формуласы қайсы?", ru: "Какова формула числа размещений с повторениями из $n$ элементов по $m$?", options: [
+            "$\\tilde{A}_n^m = n^m$",
+            "$\\tilde{A}_n^m = m^n$",
+            "$\\tilde{A}_n^m = \\frac{n!}{(n-m)!}$",
+            "$\\tilde{A}_n^m = C_{n+m-1}^m$",
+            "$\\tilde{A}_n^m = n!$"
+        ]},
+        { id: 31, kz: "$n$ элементтен $m$ элемент бойынша қайталанбалы терулер формуласы қайсы?", ru: "Какова формула числа сочетаний с повторениями из $n$ элементов по $m$?", options: [
+            "$\\tilde{C}_n^m = C_{n+m-1}^m = \\frac{(n+m-1)!}{m!(n-1)!}$",
+            "$\\tilde{C}_n^m = \\frac{n!}{m!(n-m)!}$",
+            "$\\tilde{C}_n^m = n^m$",
+            "$\\tilde{C}_n^m = \\frac{(n+m)!}{m!n!}$",
+            "$\\tilde{C}_n^m = A_n^m$"
+        ]},
+        { id: 32, kz: "Қайталанбалы алмастырулар формуласы қалай жазылады?", ru: "Как записывается формула перестановок с повторениями?", options: [
+            "$P_n(n_1, n_2, \\dots, n_k) = \\frac{n!}{n_1! \\cdot n_2! \\cdots n_k!}$",
+            "$P_n = n!$",
+            "$P_n = n_1! + n_2! + \\dots + n_k!$",
+            "$P_n = \\frac{n!}{(n-k)!}$",
+            "$P_n = n^k$"
+        ]},
+        { id: 33, kz: "«МАТЕМАТИКА» сөзіндегі әріптерді алмастыру арқылы неше түрлі сөз құрастыруға болады?", ru: "Сколько различных слов можно составить перестановкой букв слова «МАТЕМАТИКА»?", options: [
+            "$\\frac{10!}{2! \\cdot 3! \\cdot 2!}$",
+            "$10!$",
+            "$\\frac{10!}{3!}$",
+            "$\\frac{10!}{2! \\cdot 2!}$",
+            "$\\frac{9!}{2! \\cdot 3!}$"
+        ]},
+        { id: 34, kz: "$C_n^m = C_n^{n-m}$ қасиеті қалай аталады?", ru: "Как называется свойство $C_n^m = C_n^{n-m}$?", options: [
+            "симметриялық қасиеті / свойство симметрии",
+            "Паскаль ережесі / правило Паскаля",
+            "қосу ережесі / правило сложения",
+            "көбейту ережесі / правило умножения",
+            "дистрибутивтілік қасиеті / свойство дистрибутивности"
+        ]},
+        { id: 35, kz: "Паскаль үшбұрышының негізгі рекурренттік формуласы қайсы?", ru: "Какова основная рекуррентная формула треугольника Паскаля?", options: [
+            "$C_n^m + C_n^{m+1} = C_{n+1}^{m+1}$",
+            "$C_n^m + C_n^{m+1} = C_n^{m+2}$",
+            "$C_n^m \\cdot C_n^{m+1} = C_{n+1}^{m+1}$",
+            "$C_n^m - C_n^{m+1} = C_{n-1}^m$",
+            "$C_n^m = C_{n+1}^m$"
+        ]},
+        { id: 36, kz: "$C_7^0 + C_7^1 + C_7^2 + \\dots + C_7^7$ қосындысы неге тең?", ru: "Чему равна сумма $C_7^0 + C_7^1 + C_7^2 + \\dots + C_7^7$?", options: [
+            "$2^7 = 128$",
+            "$7^2 = 49$",
+            "$7! = 5040$",
+            "$64$",
+            "$256$"
+        ]},
+        { id: 37, kz: "Топта 10 студент бар. Олардың ішінен староста және оның орынбасарын неше тәсілмен таңдауға болады?", ru: "В группе 10 студентов. Сколькими способами из них можно выбрать старосту и его заместителя?", options: [
+            "90",
+            "45",
+            "100",
+            "20",
+            "19"
+        ]},
+        { id: 38, kz: "Топта 10 студент бар. Олардың ішінен 2 кезекшіні неше тәсілмен таңдауға болады?", ru: "В группе 10 студентов. Сколькими способами из них можно выбрать 2 дежурных?", options: [
+            "45",
+            "90",
+            "100",
+            "20",
+            "10"
+        ]},
+        { id: 39, kz: "Екі жиын тең ($A = B$) деп аталады, егер...", ru: "Два множества называются равными ($A = B$), если...", options: [
+            "$A \\subset B$ және $B \\subset A$ болса / $A \\subset B$ и $B \\subset A$",
+            "$A \\cap B = \\emptyset$ болса / $A \\cap B = \\emptyset$",
+            "олардың элементтер саны тең болса / количество их элементов равно",
+            "$A \\cup B = U$ болса / $A \\cup B = U$",
+            "$A \\setminus B = A$ болса / $A \\setminus B = A$"
+        ]},
+        { id: 40, kz: "Эйлер-Венн диаграммалары не үшін қолданылады?", ru: "Для чего используются диаграммы Эйлера-Венна?", options: [
+            "жиындар мен оларға қолданылатын амалдарды геометриялық кескіндеу үшін / для геометрического изображения множеств и операций над ними",
+            "тек дифференциалдық теңдеулерді шешу үшін / только для решения дифференциальных уравнений",
+            "матрицаның анықтауышын табу үшін / для нахождения определителя матрицы",
+            "интегралдарды есептеу үшін / для вычисления интегралов",
+            "сандарды жай көбейткіштерге жіктеу үшін / для разложения чисел на простые множители"
+        ]},
+        { id: 41, kz: "Қосу-алу принципі (екі жиын үшін) қалай жазылады?", ru: "Как записывается принцип включения-исключения (для двух множеств)?", options: [
+            "$|A \\cup B| = |A| + |B| - |A \\cap B|$",
+            "$|A \\cup B| = |A| + |B| + |A \\cap B|$",
+            "$|A \\cup B| = |A| \\cdot |B|$",
+            "$|A \\cap B| = |A| + |B|$",
+            "$|A \\setminus B| = |A| + |B|$"
+        ]},
+        { id: 42, kz: "Сыныпта 25 оқушы бар. Олардың 15-і ағылшын тілін, 12-сі неміс тілін, ал 5-еуі екі тілді де үйренеді. Кемінде бір шет тілін үйренетін оқушылар саны нешеу?", ru: "В классе 25 учеников. Из них 15 изучают английский язык, 12 — немецкий, а 5 — оба языка. Сколько учеников изучают хотя бы один иностранный язык?", options: [
+            "22",
+            "27",
+            "25",
+            "17",
+            "20"
+        ]},
+        { id: 43, kz: "Алдыңғы есепте (42-сұрақ) ешбір шет тілін үйренбейтін оқушылар саны нешеу?", ru: "В предыдущей задаче (вопрос 42) сколько учеников не изучают ни одного иностранного языка?", options: [
+            "3",
+            "5",
+            "2",
+            "0",
+            "8"
+        ]},
+        { id: 44, kz: "$A \\cap \\emptyset$ неге тең?", ru: "Чему равно $A \\cap \\emptyset$?", options: [
+            "$\\emptyset$",
+            "$A$",
+            "$U$",
+            "$\\overline{A}$",
+            "$\\{\\emptyset\\}$"
+        ]},
+        { id: 45, kz: "$A \\cup \\emptyset$ неге тең?", ru: "Чему равно $A \\cup \\emptyset$?", options: [
+            "$A$",
+            "$\\emptyset$",
+            "$U$",
+            "$\\overline{A}$",
+            "$\\{\\emptyset\\}$"
+        ]},
+        { id: 46, kz: "$A \\cap U$ неге тең?", ru: "Чему равно $A \\cap U$?", options: [
+            "$A$",
+            "$U$",
+            "$\\emptyset$",
+            "$\\overline{A}$",
+            "$A \\setminus U$"
+        ]},
+        { id: 47, kz: "$A \\cup U$ неге тең?", ru: "Чему равно $A \\cup U$?", options: [
+            "$U$",
+            "$A$",
+            "$\\emptyset$",
+            "$\\overline{A}$",
+            "$U \\setminus A$"
+        ]},
+        { id: 48, kz: "Идемпотенттілік заңы (жиындар үшін) қайсы?", ru: "Какой закон является законом идемпотентности для множеств?", options: [
+            "$A \\cup A = A$ және $A \\cap A = A$",
+            "$A \\cup B = B \\cup A$",
+            "$A \\cap \\overline{A} = \\emptyset$",
+            "$A \\cup \\overline{A} = U$",
+            "$A \\setminus A = A$"
+        ]},
+        { id: 49, kz: "1, 2, 3, 4 цифрларынан цифрлары қайталанбайтын неше үш таңбалы сан құрастыруға болады?", ru: "Сколько трёхзначных чисел без повторения цифр можно составить из цифр 1, 2, 3, 4?", options: [
+            "24",
+            "64",
+            "12",
+            "4",
+            "16"
+        ]},
+        { id: 50, kz: "1, 2, 3, 4 цифрларынан цифрлары қайталанатын неше үш таңбалы сан құрастыруға болады?", ru: "Сколько трёхзначных чисел с повторением цифр можно составить из цифр 1, 2, 3, 4?", options: [
+            "64",
+            "24",
+            "12",
+            "81",
+            "36"
+        ]},
+
+        // --- РАЗДЕЛ 2: Вопросы 51–100 (Логические формулы, законы де Моргана, СДНФ/СКНФ, бином Ньютона) ---
+        { id: 51, kz: "Ньютон биномының формуласы қалай жазылады?", ru: "Как записывается формула бинома Ньютона?", options: [
+            "$(a+b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k$",
+            "$(a+b)^n = \\sum_{k=0}^n A_n^k a^{n-k} b^k$",
+            "$(a+b)^n = a^n + b^n$",
+            "$(a+b)^n = \\sum_{k=1}^n C_n^k a^k b^k$",
+            "$(a+b)^n = n! (a^n + b^n)$"
+        ]},
+        { id: 52, kz: "$(x + y)^6$ жіктелуіндегі неше мүше бар?", ru: "Сколько членов в разложении $(x + y)^6$?", options: [
+            "7",
+            "6",
+            "5",
+            "8",
+            "12"
+        ]},
+        { id: 53, kz: "$(x + 1)^4$ жіктелуіндегі $x^2$ алдындағы коэффициент неге тең?", ru: "Чему равен коэффициент при $x^2$ в разложении $(x + 1)^4$?", options: [
+            "6",
+            "4",
+            "1",
+            "12",
+            "8"
+        ]},
+        { id: 54, kz: "Пікір (высказывание) дегеніміз не?", ru: "Что такое высказывание?", options: [
+            "ақиқат немесе жалған екенін нақты айтуға болатын хабарлы сөйлем / повествовательное предложение, о котором можно однозначно сказать, истинно оно или ложно",
+            "кез келген сұраулы сөйлем / любое вопросительное предложение",
+            "лепті сөйлем / восклицательное предложение",
+            "айнымалысы бар теңдеу / уравнение с переменной",
+            "анықтамасы жоқ термин / термин без определения"
+        ]},
+        { id: 55, kz: "Төмендегілердің қайсысы пікір болып табылады?", ru: "Что из нижеперечисленного является высказыванием?", options: [
+            "«Астана — Қазақстанның астанасы» / «Астана — столица Казахстана»",
+            "«Сағат неше болды?» / «Который час?»",
+            "«Есікті жабыңыз!» / «Закройте дверь!»",
+            "«$x + 5 = 10$»",
+            "«Бүгін ауа райы тамаша!» / «Сегодня прекрасная погода!»"
+        ]},
+        { id: 56, kz: "Терістеу (инверсия) логикалық амалы қалай белгіленеді?", ru: "Как обозначается логическая операция отрицания (инверсия)?", options: [
+            "$\\neg A$ немесе $\\overline{A}$",
+            "$A \\wedge B$",
+            "$A \\vee B$",
+            "$A \\rightarrow B$",
+            "$A \\leftrightarrow B$"
+        ]},
+        { id: 57, kz: "Конъюнкция (логикалық көбейту) амалы қашан ақиқат (1) болады?", ru: "Когда операция конъюнкции (логического умножения) истинна (1)?", options: [
+            "екі пікір де ақиқат болғанда ғана / только когда оба высказывания истинны",
+            "екі пікір де жалған болғанда / когда оба высказывания ложны",
+            "кемінде біреуі ақиқат болса / когда хотя бы одно из них истинно",
+            "біріншісі ақиқат, екіншісі жалған болғанда / когда первое истинно, а второе ложно",
+            "әрқашан ақиқат / всегда истинна"
+        ]},
+        { id: 58, kz: "Дизъюнкция (логикалық қосу) амалы қашан жалған (0) болады?", ru: "Когда операция дизъюнкции (логического сложения) ложна (0)?", options: [
+            "екі пікір де жалған болғанда ғана / только когда оба высказывания ложны",
+            "екі пікір де ақиқат болғанда / когда оба высказывания истинны",
+            "біріншісі жалған, екіншісі ақиқат болғанда / когда первое ложно, а второе истинно",
+            "біріншісі ақиқат, екіншісі жалған болғанда / когда первое истинно, а второе ложно",
+            "ешқашан жалған болмайды / никогда не бывает ложной"
+        ]},
+        { id: 59, kz: "Импликация ($A \\rightarrow B$) амалы қашан жалған (0) болады?", ru: "Когда операция импликации ($A \\rightarrow B$) ложна (0)?", options: [
+            "$A = 1$ (ақиқат) және $B = 0$ (жалған) болғанда ғана / только когда $A = 1$ (истина) и $B = 0$ (ложь)",
+            "$A = 0$ және $B = 1$ болғанда / когда $A = 0$ и $B = 1$",
+            "$A = 0$ және $B = 0$ болғанда / когда $A = 0$ и $B = 0$",
+            "$A = 1$ және $B = 1$ болғанда / когда $A = 1$ и $B = 1$",
+            "әрқашан жалған / всегда ложна"
+        ]},
+        { id: 60, kz: "Эквиваленттілік ($A \\leftrightarrow B$ немесе $A \\sim B$) қашан ақиқат (1) болады?", ru: "Когда эквивалентность ($A \\leftrightarrow B$ или $A \\sim B$) истинна (1)?", options: [
+            "$A$ және $B$ пікірлерінің ақиқаттық мәндері бірдей болғанда / когда значения истинности $A$ и $B$ совпадают",
+            "$A = 1$ және $B = 0$ болғанда / когда $A = 1$ и $B = 0$",
+            "$A = 0$ және $B = 1$ болғанда / когда $A = 0$ и $B = 1$",
+            "тек $A = 1, B = 1$ болғанда / только когда $A = 1, B = 1$",
+            "мәндері әртүрлі болғанда / когда значения различны"
+        ]},
+        { id: 61, kz: "Жегалкин қосындысы (модуль 2 бойынша қосу, $A \\oplus B$) қашан ақиқат (1) болады?", ru: "Когда сложение по модулю 2 (сумма Жегалкина, $A \\oplus B$) истинно (1)?", options: [
+            "$A$ және $B$ мәндері әртүрлі болғанда / когда значения $A$ и $B$ различны",
+            "$A$ және $B$ мәндері бірдей болғанда / когда значения $A$ и $B$ одинаковы",
+            "екі айнымалы да нөлге тең болғанда / когда обе переменные равны нулю",
+            "екі айнымалы да бірге тең болғанда / когда обе переменные равны единице",
+            "әрқашан / всегда"
+        ]},
+        { id: 62, kz: "Логикалық амалдардың орындалу басымдығының (приоритетінің) дұрыс реті қайсы (жоғарыдан төменге)?", ru: "Каков правильный порядок приоритета логических операций (от высшего к низшему)?", options: [
+            "$\\neg, \\wedge, \\vee, \\rightarrow, \\leftrightarrow$",
+            "$\\vee, \\wedge, \\neg, \\rightarrow, \\leftrightarrow$",
+            "$\\rightarrow, \\leftrightarrow, \\wedge, \\vee, \\neg$",
+            "$\\wedge, \\vee, \\rightarrow, \\leftrightarrow, \\neg$",
+            "$\\leftrightarrow, \\rightarrow, \\vee, \\wedge, \\neg$"
+        ]},
+        { id: 63, kz: "Логикадағы де Морган заңын көрсетіңіз:", ru: "Укажите закон де Моргана в логике:", options: [
+            "$\\neg(A \\vee B) \\equiv \\neg A \\wedge \\neg B$",
+            "$\\neg(A \\vee B) \\equiv \\neg A \\vee \\neg B$",
+            "$\\neg(A \\wedge B) \\equiv \\neg A \\wedge \\neg B$",
+            "$A \\rightarrow B \\equiv A \\wedge \\neg B$",
+            "$\\neg(A \\rightarrow B) \\equiv \\neg A \\rightarrow \\neg B$"
+        ]},
+        { id: 64, kz: "$A \\rightarrow B$ импликациясын дизъюнкция және терістеу арқылы қалай өрнектеуге болады?", ru: "Как можно выразить импликацию $A \\rightarrow B$ через дизъюнкцию и отрицание?", options: [
+            "$\\neg A \\vee B$",
+            "$A \\vee \\neg B$",
+            "$\\neg A \\wedge B$",
+            "$A \\wedge \\neg B$",
+            "$\\neg(A \\vee B)$"
+        ]},
+        { id: 65, kz: "Үшіншіні жоққа шығару заңы (закон исключённого третьего) қалай жазылады?", ru: "Как записывается закон исключённого третьего?", options: [
+            "$A \\vee \\neg A \\equiv 1$",
+            "$A \\wedge \\neg A \\equiv 1$",
+            "$A \\vee \\neg A \\equiv 0$",
+            "$A \\wedge A \\equiv 0$",
+            "$\\neg(\\neg A) \\equiv 0$"
+        ]},
+        { id: 66, kz: "Қайшылық заңы (закон противоречия) қалай жазылады?", ru: "Как записывается закон противоречия?", options: [
+            "$A \\wedge \\neg A \\equiv 0$",
+            "$A \\vee \\neg A \\equiv 0$",
+            "$A \\wedge \\neg A \\equiv 1$",
+            "$A \\vee A \\equiv 1$",
+            "$A \\rightarrow \\neg A \\equiv 1$"
+        ]},
+        { id: 67, kz: "Тавтология (тепе-тең ақиқат формула) дегеніміз не?", ru: "Что такое тавтология (тождественно истинная формула)?", options: [
+            "айнымалылардың кез келген мәндерінде тек 1 (ақиқат) мәнін қабылдайтын формула / формула, принимающая значение 1 (истина) при любых значениях переменных",
+            "әрқашан 0 мәнін қабылдайтын формула / формула, всегда принимающая значение 0",
+            "тек бір рет 1 мәнін қабылдайтын формула / формула, принимающая значение 1 только один раз",
+            "айнымалылары жоқ формула / формула без переменных",
+            "орындалмайтын формула / невыполнимая формула"
+        ]},
+        { id: 68, kz: "Қарама-қайшылық (тепе-тең жалған формула) дегеніміз не?", ru: "Что такое противоречие (тождественно ложная формула)?", options: [
+            "айнымалылардың барлық мәндерінде тек 0 (жалған) мәнін қабылдайтын формула / формула, принимающая значение 0 (ложь) при всех наборах значений переменных",
+            "әрқашан 1 мәнін қабылдайтын формула / формула, всегда принимающая значение 1",
+            "кемінде бір рет 1 мәнін қабылдайтын формула / формула, принимающая значение 1 хотя бы один раз",
+            "тавтологияның баламасы / синоним тавтологии",
+            "конъюнктивті қалыпты форма / конъюнктивная нормальная форма"
+        ]},
+        { id: 69, kz: "Егер $n$ айнымалысы бар бульдік функция берілсе, оның ақиқаттық кестесінде неше жол болады?", ru: "Если дана булева функция от $n$ переменных, сколько строк будет в её таблице истинности?", options: [
+            "$2^n$",
+            "$n^2$",
+            "$2n$",
+            "$n!$",
+            "$2^{n-1}$"
+        ]},
+        { id: 70, kz: "$n$ айнымалыдан тәуелді барлық әртүрлі бульдік функциялардың саны нешеу?", ru: "Сколько существует различных булевых функций от $n$ переменных?", options: [
+            "$2^{2^n}$",
+            "$2^n$",
+            "$n^2$",
+            "$2n$",
+            "$n!$"
+        ]},
+        { id: 71, kz: "2 айнымалыдан тәуелді неше түрлі бульдік функция бар?", ru: "Сколько различных булевых функций от 2 переменных существует?", options: [
+            "16",
+            "4",
+            "8",
+            "2",
+            "32"
+        ]},
+        { id: 72, kz: "Жұтылу заңын (закон поглощения) көрсетіңіз:", ru: "Укажите закон поглощения:", options: [
+            "$A \\vee (A \\wedge B) \\equiv A$",
+            "$A \\vee (B \\wedge C) \\equiv (A \\vee B) \\wedge C$",
+            "$A \\wedge (B \\vee C) \\equiv A \\vee B$",
+            "$A \\vee \\neg B \\equiv A$",
+            "$A \\wedge \\neg A \\equiv A$"
+        ]},
+        { id: 73, kz: "Жабыстыру (склеивание) заңы қалай жазылады?", ru: "Как записывается закон склеивания?", options: [
+            "$(A \\wedge B) \\vee (A \\wedge \\neg B) \\equiv A$",
+            "$(A \\wedge B) \\vee (\\neg A \\wedge B) \\equiv A$",
+            "$(A \\vee B) \\wedge (A \\vee B) \\equiv B$",
+            "$A \\wedge \\neg B \\equiv A$",
+            "$A \\vee B \\equiv A \\wedge B$"
+        ]},
+        { id: 74, kz: "Дизъюнктивті қалыпты форма (ДҚФ / ДНФ) дегеніміз не?", ru: "Что такое дизъюнктивная нормальная форма (ДНФ)?", options: [
+            "элементар конъюнкциялардың дизъюнкциясы / дизъюнкция элементарных конъюнкций",
+            "элементар дизъюнкциялардың конъюнкциясы / конъюнкция элементарных дизъюнкций",
+            "тек импликациялардан тұратын формула / формула, состоящая только из импликаций",
+            "тек терістеулерден тұратын формула / формула, состоящая только из отрицаний",
+            "Жегалкин көпмүшелігі / полином Жегалкина"
+        ]},
+        { id: 75, kz: "Конъюнктивті қалыпты форма (КҚФ / КНФ) дегеніміз не?", ru: "Что такое конъюнктивная нормальная форма (КНФ)?", options: [
+            "элементар дизъюнкциялардың конъюнкциясы / конъюнкция элементарных дизъюнкций",
+            "элементар конъюнкциялардың дизъюнкциясы / дизъюнкция элементарных конъюнкций",
+            "тек эквиваленттіліктерден тұратын формула / формула, состоящая только из эквивалентностей",
+            "элементар конъюнкциялардың импликациясы / импликация элементарных конъюнкций",
+            "бос формула / пустая формула"
+        ]},
+        { id: 76, kz: "Жетілдірілген дизъюнктивті қалыпты форма (ЖДҚФ / СДНФ) ақиқаттық кестесінің қай жолдары бойынша құрылады?", ru: "По каким строкам таблицы истинности строится совершенная дизъюнктивная нормальная форма (СДНФ)?", options: [
+            "функция 1-ге (ақиқатқа) тең болатын жолдар бойынша / по строкам, где функция равна 1 (истине)",
+            "функция 0-ге (жалғанға) тең болатын жолдар бойынша / по строкам, где функция равна 0 (лжи)",
+            "барлық жолдар бойынша / по всем строкам",
+            "тек бірінші жол бойынша / только по первой строке",
+            "тек соңғы жол бойынша / только по последней строке"
+        ]},
+        { id: 77, kz: "Жетілдірілген конъюнктивті қалыпты форма (ЖКҚФ / СКНФ) ақиқаттық кестесінің қай жолдары бойынша құрылады?", ru: "По каким строкам таблицы истинности строится совершенная конъюнктивная нормальная форма (СКНФ)?", options: [
+            "функция 0-ге (жалғанға) тең болатын жолдар бойынша / по строкам, где функция равна 0 (лжи)",
+            "функция 1-ге (ақиқатқа) тең болатын жолдар бойынша / по строкам, где функция равна 1 (истине)",
+            "барлық жолдар бойынша / по всем строкам",
+            "тек тақ жолдар бойынша / только по нечётным строкам",
+            "тек жұп жолдар бойынша / только по чётным строкам"
+        ]},
+        { id: 78, kz: "ЖДҚФ (СДНФ) құрғанда айнымалының мәні 0-ге тең болса, ол конъюнкцияға қалай жазылады?", ru: "При построении СДНФ, если значение переменной равно 0, как она записывается в конъюнкцию?", options: [
+            "терістеумен ($\\overline{x_i}$) / с отрицанием ($\\overline{x_i}$)",
+            "терістеусіз ($x_i$) / без отрицания ($x_i$)",
+            "нөл ретінде ($0$) / как ноль ($0$)",
+            "бір ретінде ($1$) / как единица ($1$)",
+            "мүлдем жазылмайды / вообще не записывается"
+        ]},
+        { id: 79, kz: "ЖКҚФ (СКНФ) құрғанда айнымалының мәні 1-ге тең болса, ол дизъюнкцияға қалай жазылады?", ru: "При построении СКНФ, если значение переменной равно 1, как она записывается в дизъюнкцию?", options: [
+            "терістеумен ($\\overline{x_i}$) / с отрицанием ($\\overline{x_i}$)",
+            "терістеусіз ($x_i$) / без отрицания ($x_i$)",
+            "бір ретінде ($1$) / как единица ($1$)",
+            "нөл ретінде ($0$) / как ноль ($0$)",
+            "мүлдем жазылмайды / вообще не записывается"
+        ]},
+        { id: 80, kz: "Шеффер штрихы ($A \\mid B$) қандай логикалық амалды білдіреді?", ru: "Какую логическую операцию означает штрих Шеффера ($A \\mid B$)?", options: [
+            "конъюнкцияның терістеуін ($\\neg(A \\wedge B)$, И-НЕ) / отрицание конъюнкции ($\\neg(A \\wedge B)$, И-НЕ)",
+            "дизъюнкцияның терістеуін ($\\neg(A \\vee B)$, ИЛИ-НЕ) / отрицание дизъюнкции ($\\neg(A \\vee B)$, ИЛИ-НЕ)",
+            "импликацияны ($A \\rightarrow B$) / импликацию ($A \\rightarrow B$)",
+            "эквиваленттілікті ($A \\leftrightarrow B$) / эквивалентность ($A \\leftrightarrow B$)",
+            "модуль 2 бойынша қосуды ($A \\oplus B$) / сложение по модулю 2 ($A \\oplus B$)"
+        ]},
+        { id: 81, kz: "Пирс стрелкасы ($A \\downarrow B$) қандай логикалық амалды білдіреді?", ru: "Какую логическую операцию означает стрелка Пирса ($A \\downarrow B$)?", options: [
+            "дизъюнкцияның терістеуін ($\\neg(A \\vee B)$, ИЛИ-НЕ) / отрицание дизъюнкции ($\\neg(A \\vee B)$, ИЛИ-НЕ)",
+            "конъюнкцияның терістеуін ($\\neg(A \\wedge B)$, И-НЕ) / отрицание конъюнкции ($\\neg(A \\wedge B)$, И-НЕ)",
+            "импликацияның терістеуін / отрицание импликации",
+            "конъюнкцияны / конъюнкцию",
+            "дизъюнкцияны / дизъюнкцию"
+        ]},
+        { id: 82, kz: "$(A \\rightarrow B) \\wedge (B \\rightarrow A)$ формуласы қай амалға тең?", ru: "Какой операции равносильна формула $(A \\rightarrow B) \\wedge (B \\rightarrow A)$?", options: [
+            "$A \\leftrightarrow B$ (эквиваленттілік / эквивалентность)",
+            "$A \\oplus B$ (Жегалкин қосындысы / сумма Жегалкина)",
+            "$A \\mid B$ (Шеффер штрихы / штрих Шеффера)",
+            "$A \\downarrow B$ (Пирс стрелкасы / стрелка Пирса)",
+            "$A \\wedge B$ (конъюнкция)"
+        ]},
+        { id: 83, kz: "$A \\rightarrow B$ импликациясына контрапозитивті (қарама-қарсы) формула қайсы?", ru: "Какая формула является контрапозитивной к импликации $A \\rightarrow B$?", options: [
+            "$\\neg B \\rightarrow \\neg A$",
+            "$B \\rightarrow A$",
+            "$\\neg A \\rightarrow \\neg B$",
+            "$A \\rightarrow \\neg B$",
+            "$\\neg A \\rightarrow B$"
+        ]},
+        { id: 84, kz: "Модус поненс (Modus Ponens) қорытындылау ережесі қайсы?", ru: "Каково правило вывода Модус поненс (Modus Ponens)?", options: [
+            "$(A \\wedge (A \\rightarrow B)) \\rightarrow B$",
+            "$(\\neg B \\wedge (A \\rightarrow B)) \\rightarrow \\neg A$",
+            "$(B \\wedge (A \\rightarrow B)) \\rightarrow A$",
+            "$(\\neg A \\wedge (A \\rightarrow B)) \\rightarrow \\neg B$",
+            "$(A \\vee B) \\rightarrow A$"
+        ]},
+        { id: 85, kz: "Модус толленс (Modus Tollens) қорытындылау ережесі қайсы?", ru: "Каково правило вывода Модус толленс (Modus Tollens)?", options: [
+            "$(\\neg B \\wedge (A \\rightarrow B)) \\rightarrow \\neg A$",
+            "$(A \\wedge (A \\rightarrow B)) \\rightarrow B$",
+            "$(B \\wedge (A \\rightarrow B)) \\rightarrow A$",
+            "$(\\neg A \\wedge (A \\rightarrow B)) \\rightarrow B$",
+            "$(A \\wedge B) \\rightarrow \\neg A$"
+        ]},
+        { id: 86, kz: "Егер $A = 1, B = 0, C = 1$ болса, $(A \\wedge \\neg B) \\rightarrow \\neg C$ формуласының мәні неге тең?", ru: "Если $A = 1, B = 0, C = 1$, чему равно значение формулы $(A \\wedge \\neg B) \\rightarrow \\neg C$?", options: [
+            "0",
+            "1",
+            "2",
+            "$-1$",
+            "анықталмаған / не определено"
+        ]},
+        { id: 87, kz: "Егер $A = 0, B = 1$ болса, $(A \\rightarrow B) \\leftrightarrow (\\neg A \\vee B)$ формуласының мәні неге тең?", ru: "Если $A = 0, B = 1$, чему равно значение формулы $(A \\rightarrow B) \\leftrightarrow (\\neg A \\vee B)$?", options: [
+            "1",
+            "0",
+            "2",
+            "$-1$",
+            "анықталмаған / не определено"
+        ]},
+        { id: 88, kz: "Ықшамдаңыз: $X \\vee (\\neg X \\wedge Y)$", ru: "Упростите: $X \\vee (\\neg X \\wedge Y)$", options: [
+            "$X \\vee Y$",
+            "$X \\wedge Y$",
+            "$\\neg X \\vee Y$",
+            "$X$",
+            "$Y$"
+        ]},
+        { id: 89, kz: "Ықшамдаңыз: $(X \\vee Y) \\wedge (X \\vee \\neg Y)$", ru: "Упростите: $(X \\vee Y) \\wedge (X \\vee \\neg Y)$", options: [
+            "$X$",
+            "$Y$",
+            "$X \\vee Y$",
+            "$X \\wedge Y$",
+            "$1$"
+        ]},
+        { id: 90, kz: "Пост теоремасы бойынша бульдік функциялар жүйесі функционалдық толық болуы үшін ол неше тұйық кластың ешқайсысына толық енбеуі тиіс?", ru: "Согласно теореме Поста, чтобы система булевых функций была функционально полной, она не должна целиком содержаться ни в одном из скольких замкнутых классов?", options: [
+            "5 ($T_0, T_1, S, M, L$)",
+            "3 ($T_0, T_1, L$)",
+            "4 ($T_0, T_1, S, M$)",
+            "2 ($T_0, T_1$)",
+            "6"
+        ]},
+        { id: 91, kz: "Төмендегі жүйелердің қайсысы бір элементтен тұратын функционалдық толық жүйе болып табылады?", ru: "Какая из систем является функционально полной системой, состоящей из одного элемента?", options: [
+            "$\\{\\mid\\}$ (Шеффер штрихы / штрих Шеффера) және $\\{\\downarrow\\}$ (Пирс стрелкасы / стрелка Пирса)",
+            "$\\{\\wedge\\}$",
+            "$\\{\\vee\\}$",
+            "$\\{\\neg\\}$",
+            "$\\{\\rightarrow\\}$"
+        ]},
+        { id: 92, kz: "Сызықтық функциялар класы ($L$) қандай көпмүшелік түрінде жазылады?", ru: "В виде какого многочлена записываются функции класса линейных функций ($L$)?", options: [
+            "Жегалкин көпмүшелігі (дәрежесі $\\le 1$) / полином Жегалкина (степени $\\le 1$)",
+            "квадрат үшмүшелік / квадратный трёхчлен",
+            "Тейлор қатары / ряд Тейлора",
+            "Лагранж көпмүшелігі / многочлен Лагранжа",
+            "Фурье қатары / ряд Фурье"
+        ]},
+        { id: 93, kz: "Ақиқаттық кестесі берілген. Осы кесте қай логикалық амалға сәйкес келеді?", ru: "Дана таблица истинности:<table class='truth-table'><tr><th>A</th><th>B</th><th>F(A,B)</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>Какой логической операции соответствует эта таблица?", options: [
+            "$A \\vee B$ (дизъюнкция)",
+            "$A \\wedge B$ (конъюнкция)",
+            "$A \\rightarrow B$ (импликация)",
+            "$A \\leftrightarrow B$ (эквиваленттілік / эквивалентность)",
+            "$A \\oplus B$ (модуль 2 бойынша қосу / сложение по модулю 2)"
+        ]},
+        { id: 94, kz: "Ақиқаттық кестесі берілген. Осы кесте қай логикалық амалға сәйкес келеді?", ru: "Дана таблица истинности:<table class='truth-table'><tr><th>A</th><th>B</th><th>F(A,B)</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>Какой логической операции соответствует эта таблица?", options: [
+            "$A \\rightarrow B$ (импликация)",
+            "$B \\rightarrow A$ (кері импликация / обратная импликация)",
+            "$A \\wedge B$ (конъюнкция)",
+            "$A \\vee B$ (дизъюнкция)",
+            "$A \\leftrightarrow B$ (эквиваленттілік / эквивалентность)"
+        ]},
+        { id: 95, kz: "Ақиқаттық кестесі берілген. Осы кесте қай логикалық амалға сәйкес келеді?", ru: "Дана таблица истинности:<table class='truth-table'><tr><th>A</th><th>B</th><th>F(A,B)</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>Какой логической операции соответствует эта таблица?", options: [
+            "$A \\leftrightarrow B$ (эквиваленттілік / эквивалентность)",
+            "$A \\oplus B$ (модуль 2 бойынша қосу / сложение по модулю 2)",
+            "$A \\rightarrow B$ (импликация)",
+            "$A \\mid B$ (Шеффер штрихы / штрих Шеффера)",
+            "$A \\downarrow B$ (Пирс стрелкасы / стрелка Пирса)"
+        ]},
+        { id: 96, kz: "Ақиқаттық кестесі берілген. Осы кесте қай логикалық амалға сәйкес келеді?", ru: "Дана таблица истинности:<table class='truth-table'><tr><th>A</th><th>B</th><th>F(A,B)</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>Какой логической операции соответствует эта таблица?", options: [
+            "$A \\oplus B$ (Жегалкин қосындысы / сложение по модулю 2)",
+            "$A \\leftrightarrow B$ (эквиваленттілік / эквивалентность)",
+            "$A \\vee B$ (дизъюнкция)",
+            "$A \\wedge B$ (конъюнкция)",
+            "$A \\rightarrow B$ (импликация)"
+        ]},
+        { id: 97, kz: "Ақиқаттық кестесі берілген. Осы кесте қай логикалық амалға сәйкес келеді?", ru: "Дана таблица истинности:<table class='truth-table'><tr><th>A</th><th>B</th><th>F(A,B)</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>Какой логической операции соответствует эта таблица?", options: [
+            "$A \\mid B$ (Шеффер штрихы / штрих Шеффера)",
+            "$A \\downarrow B$ (Пирс стрелкасы / стрелка Пирса)",
+            "$A \\rightarrow B$ (импликация)",
+            "$A \\vee B$ (дизъюнкция)",
+            "$A \\wedge B$ (конъюнкция)"
+        ]},
+        { id: 98, kz: "Ақиқаттық кестесі берілген. Осы кесте қай логикалық амалға сәйкес келеді?", ru: "Дана таблица истинности:<table class='truth-table'><tr><th>A</th><th>B</th><th>F(A,B)</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>Какой логической операции соответствует эта таблица?", options: [
+            "$A \\downarrow B$ (Пирс стрелкасы / стрелка Пирса)",
+            "$A \\mid B$ (Шеффер штрихы / штрих Шеффера)",
+            "$A \\wedge B$ (конъюнкция)",
+            "$A \\leftrightarrow B$ (эквиваленттілік / эквивалентность)",
+            "$A \\rightarrow B$ (импликация)"
+        ]},
+        { id: 99, kz: "Өзіне-өзі екіжақты (самодвойственная) функция дегеніміз не?", ru: "Какая функция называется самодвойственной?", options: [
+            "$f^*(x_1, \\dots, x_n) = f(x_1, \\dots, x_n)$, яғни $\\overline{f(\\overline{x_1}, \\dots, \\overline{x_n})} = f(x_1, \\dots, x_n)$",
+            "$f(0, \\dots, 0) = 0$",
+            "$f(1, \\dots, 1) = 1$",
+            "$f(x_1, \\dots, x_n) = 1$",
+            "$f(x_1, \\dots, x_n) = 0$"
+        ]},
+        { id: 100, kz: "Нөлді сақтайтын функция ($T_0$ класы) қандай шартты қанағаттандырады?", ru: "Какому условию удовлетворяет функция, сохраняющая ноль (класс $T_0$)?", options: [
+            "$f(0, 0, \\dots, 0) = 0$",
+            "$f(1, 1, \\dots, 1) = 1$",
+            "$f(0, 0, \\dots, 0) = 1$",
+            "$f(1, 1, \\dots, 1) = 0$",
+            "$f(x) = \\overline{x}$"
+        ]},
+
+        // --- РАЗДЕЛ 3: Вопросы 101–150 (Перестановки, размещения, сочетания, высказывания и таблицы истинности) ---
+        { id: 101, kz: "Бірді сақтайтын функция ($T_1$ класы) қандай шартты қанағаттандырады?", ru: "Какому условию удовлетворяет функция, сохраняющая единицу (класс $T_1$)?", options: [
+            "$f(1, 1, \\dots, 1) = 1$",
+            "$f(0, 0, \\dots, 0) = 0$",
+            "$f(1, 1, \\dots, 1) = 0$",
+            "$f(0, 0, \\dots, 0) = 1$",
+            "$f(x) = 0$"
+        ]},
+        { id: 102, kz: "Монотонды бульдік функция ($M$ класы) дегеніміз не?", ru: "Какая булева функция называется монотонной (класс $M$)?", options: [
+            "кез келген $\\alpha \\le \\beta$ жиынтықтары үшін $f(\\alpha) \\le f(\\beta)$ орындалатын функция / функция, для которой из $\\alpha \\le \\beta$ следует $f(\\alpha) \\le f(\\beta)$",
+            "тек 0 мәнін қабылдайтын функция / функция, принимающая только значение 0",
+            "тек терістеуден тұратын функция / функция, состоящая только из отрицания",
+            "$f(\\alpha) \\ge f(\\beta)$ орындалатын функция / функция, для которой $f(\\alpha) \\ge f(\\beta)$",
+            "айнымалылар саны жұп болатын функция / функция с чётным числом переменных"
+        ]},
+        { id: 103, kz: "6 адамды дөңгелек үстел басына неше тәсілмен отырғызуға болады (айналдырулар бірдей деп есептеледі)?", ru: "Сколькими способами можно рассадить 6 человек за круглым столом (повороты считаются одинаковыми)?", options: [
+            "$(6-1)! = 5! = 120$",
+            "$6! = 720$",
+            "$6^2 = 36$",
+            "$2^6 = 64$",
+            "$C_6^2 = 15$"
+        ]},
+        { id: 104, kz: "Қорапта 5 ақ және 4 қара шар бар. 2 ақ және 1 қара шарды неше тәсілмен таңдауға болады?", ru: "В коробке 5 белых и 4 чёрных шара. Сколькими способами можно выбрать 2 белых и 1 чёрный шар?", options: [
+            "$C_5^2 \\cdot C_4^1 = 40$",
+            "$C_5^2 + C_4^1 = 14$",
+            "$A_5^2 \\cdot A_4^1 = 80$",
+            "$C_9^3 = 84$",
+            "$5 \\cdot 4 = 20$"
+        ]},
+        { id: 105, kz: "Мәзірде 3 бірінші тағам, 4 екінші тағам және 2 сусын бар. Түскі асты (бір бірінші, бір екінші және бір сусын) неше тәсілмен таңдауға болады?", ru: "В меню 3 первых блюда, 4 вторых блюда и 2 напитка. Сколькими способами можно выбрать обед (одно первое, одно второе и один напиток)?", options: [
+            "24",
+            "9",
+            "12",
+            "14",
+            "18"
+        ]},
+        { id: 106, kz: "7 кітапты сөреге бір қатарға неше тәсілмен қоюға болады?", ru: "Сколькими способами можно расставить 7 книг на полке в один ряд?", options: [
+            "$7! = 5040$",
+            "$7^2 = 49$",
+            "$2^7 = 128$",
+            "$C_7^1 = 7$",
+            "$6! = 720$"
+        ]},
+        { id: 107, kz: "«КОМБИНАТОРИКА» сөзінде 12 әріп бар. Онда «К», «О», «И», «А» әріптері 2 реттен кездеседі. Қайталанбалы алмастырулар саны қандай?", ru: "В слове «КОМБИНАТОРИКА» 12 букв, причём буквы «К», «О», «И», «А» встречаются по 2 раза. Чему равно число перестановок с повторениями?", options: [
+            "$\\frac{12!}{2! \\cdot 2! \\cdot 2! \\cdot 2!}$",
+            "$12!$",
+            "$\\frac{12!}{4!}$",
+            "$\\frac{12!}{8!}$",
+            "$8!$"
+        ]},
+        { id: 108, kz: "Шахмат турниріне 8 ойыншы қатысты. Әрқайсысы әрқайсысымен бір партиядан ойнаса, барлығы неше партия ойналды?", ru: "В шахматном турнире участвовали 8 игроков. Каждый сыграл с каждым по одной партии. Сколько всего партий было сыграно?", options: [
+            "28",
+            "56",
+            "64",
+            "16",
+            "32"
+        ]},
+        { id: 109, kz: "10 нүкте шеңбер бойында жатыр. Осы нүктелер арқылы неше хорда жүргізуге болады?", ru: "На окружности лежат 10 точек. Сколько хорд можно провести через эти точки?", options: [
+            "45",
+            "90",
+            "100",
+            "20",
+            "10"
+        ]},
+        { id: 110, kz: "10 нүкте шеңбер бойында жатыр. Төбелері осы нүктелерде болатын неше үшбұрыш салуға болады?", ru: "На окружности лежат 10 точек. Сколько треугольников с вершинами в этих точках можно построить?", options: [
+            "$C_{10}^3 = 120$",
+            "$A_{10}^3 = 720$",
+            "$10^3 = 1000$",
+            "$30$",
+            "$45$"
+        ]},
+        { id: 111, kz: "Дөңес $n$-бұрыштың диагональдар санының формуласы қайсы?", ru: "Какова формула числа диагоналей выпуклого $n$-угольника?", options: [
+            "$\\frac{n(n-3)}{2}$",
+            "$\\frac{n(n-1)}{2}$",
+            "$n(n-3)$",
+            "$C_n^2$",
+            "$n^2 - 3n$"
+        ]},
+        { id: 112, kz: "Дөңес сегізбұрыштың неше диагоналі бар?", ru: "Сколько диагоналей у выпуклого восьмиугольника?", options: [
+            "20",
+            "28",
+            "40",
+            "16",
+            "24"
+        ]},
+        { id: 113, kz: "5 түрлі конверт және 4 түрлі марка бар. Бір конверт пен бір марканы неше тәсілмен таңдауға болады?", ru: "Имеется 5 различных конвертов и 4 различных марки. Сколькими способами можно выбрать один конверт и одну марку?", options: [
+            "20",
+            "9",
+            "10",
+            "25",
+            "16"
+        ]},
+        { id: 114, kz: "4 оқушыны 6 орындыққа неше тәсілмен отырғызуға болады?", ru: "Сколькими способами можно рассадить 4 учеников на 6 стульях?", options: [
+            "$A_6^4 = 360$",
+            "$C_6^4 = 15$",
+            "$6^4 = 1296$",
+            "$4! = 24$",
+            "$6! = 720$"
+        ]},
+        { id: 115, kz: "Дүкенде 3 түрлі торт сатылады. 5 тортты неше тәсілмен сатып алуға болады?", ru: "В магазине продаются торты 3 видов. Сколькими способами можно купить 5 тортов?", options: [
+            "$\\tilde{C}_3^5 = C_7^5 = 21$",
+            "$C_5^3 = 10$",
+            "$3^5 = 243$",
+            "$5^3 = 125$",
+            "$15$"
+        ]},
+        { id: 116, kz: "$C_n^0$ неге тең?", ru: "Чему равно $C_n^0$?", options: [
+            "1",
+            "0",
+            "$n$",
+            "$n!$",
+            "$n-1$"
+        ]},
+        { id: 117, kz: "$C_n^1$ неге тең?", ru: "Чему равно $C_n^1$?", options: [
+            "$n$",
+            "1",
+            "0",
+            "$n!$",
+            "$\\frac{n}{2}$"
+        ]},
+        { id: 118, kz: "$C_n^n$ неге тең?", ru: "Чему равно $C_n^n$?", options: [
+            "1",
+            "$n$",
+            "0",
+            "$n!$",
+            "$2^n$"
+        ]},
+        { id: 119, kz: "Ақиқаттық кестесінің соңғы бағанында тек 1-лер тұрса, бұл формула қалай аталады?", ru: "Если в последнем столбце таблицы истинности стоят только единицы, как называется эта формула?", options: [
+            "тавтология (тепе-тең ақиқат) / тавтология (тождественно истинная)",
+            "қайшылық (тепе-тең жалған) / противоречие (тождественно ложная)",
+            "орындалатын формула / выполнимая формула",
+            "терістеу / отрицание",
+            "конъюнкция / конъюнкция"
+        ]},
+        { id: 120, kz: "Ақиқаттық кестесінің соңғы бағанында тек 0-дер тұрса, бұл формула қалай аталады?", ru: "Если в последнем столбце таблицы истинности стоят только нули, как называется эта формула?", options: [
+            "тепе-тең жалған (қайшылық) / тождественно ложная (противоречие)",
+            "тавтология / тавтология",
+            "бейтарап формула / нейтральная формула",
+            "аксиома / аксиома",
+            "теорема / теорема"
+        ]},
+        { id: 121, kz: "Екі логикалық формула тең күшті (равносильны) деп аталады, егер...", ru: "Две логические формулы называются равносильными, если...", options: [
+            "олардың ақиқаттық кестелері сәйкес келсе / их таблицы истинности совпадают",
+            "олардағы айнымалылар саны әртүрлі болса / число переменных в них различно",
+            "олардың ұзындықтары бірдей болса / их длины одинаковы",
+            "екеуі де импликациядан тұрса / обе содержат импликацию",
+            "олардың қосындысы 0-ге тең болса / их сумма равна 0"
+        ]},
+        { id: 122, kz: "$A \\rightarrow (B \\rightarrow A)$ формуласы қандай формула болып табылады?", ru: "Какой формулой является $A \\rightarrow (B \\rightarrow A)$?", options: [
+            "тавтология (тепе-тең ақиқат) / тавтология (тождественно истинная)",
+            "қайшылық (тепе-тең жалған) / противоречие (тождественно ложная)",
+            "тек $A=1$ болғанда ақиқат / истинна только при $A=1$",
+            "тек $B=0$ болғанда ақиқат / истинна только при $B=0$",
+            "орындалмайтын формула / невыполнимая формула"
+        ]},
+        { id: 123, kz: "$(A \\wedge B) \\rightarrow A$ формуласының ақиқаттық мәні қандай?", ru: "Каково значение истинности формулы $(A \\wedge B) \\rightarrow A$?", options: [
+            "әрқашан ақиқат (тавтология) / всегда истинна (тавтология)",
+            "әрқашан жалған / всегда ложна",
+            "тек $B=1$ болғанда ақиқат / истинна только при $B=1$",
+            "тек $A=0$ болғанда жалған / ложна только при $A=0$",
+            "$A$ мен $B$-ға тәуелді / зависит от $A$ и $B$"
+        ]},
+        { id: 124, kz: "$A \\rightarrow (A \\vee B)$ формуласы қандай формула?", ru: "Какой является формула $A \\rightarrow (A \\vee B)$?", options: [
+            "тавтология / тавтология",
+            "қайшылық / противоречие",
+            "жалған пікір / ложное высказывание",
+            "терістеу / отрицание",
+            "эквиваленттілік / эквивалентность"
+        ]},
+        { id: 125, kz: "Төмендегілердің қайсысы дистрибутивтілік (үлестірімділік) заңы болып табылады?", ru: "Что из нижеперечисленного является законом дистрибутивности?", options: [
+            "$A \\wedge (B \\vee C) \\equiv (A \\wedge B) \\vee (A \\wedge C)$",
+            "$A \\wedge (B \\wedge C) \\equiv (A \\wedge B) \\wedge C$",
+            "$A \\vee B \\equiv B \\vee A$",
+            "$A \\vee (A \\wedge B) \\equiv A$",
+            "$\\neg(\\neg A) \\equiv A$"
+        ]},
+        { id: 126, kz: "Төмендегілердің қайсысы ассоциативтілік (терімділік) заңы?", ru: "Что из нижеперечисленного является законом ассоциативности?", options: [
+            "$(A \\vee B) \\vee C \\equiv A \\vee (B \\vee C)$",
+            "$A \\vee B \\equiv B \\vee A$",
+            "$A \\vee (B \\wedge C) \\equiv (A \\vee B) \\wedge (A \\vee C)$",
+            "$A \\vee A \\equiv A$",
+            "$A \\wedge 1 \\equiv A$"
+        ]},
+        { id: 127, kz: "Төмендегілердің қайсысы коммутативтілік (ауыстырымдылық) заңы?", ru: "Что из нижеперечисленного является законом коммутативности?", options: [
+            "$A \\wedge B \\equiv B \\wedge A$",
+            "$(A \\wedge B) \\wedge C \\equiv A \\wedge (B \\wedge C)$",
+            "$A \\wedge (B \\vee C) \\equiv (A \\wedge B) \\vee (A \\wedge C)$",
+            "$A \\wedge 0 \\equiv 0$",
+            "$A \\vee 1 \\equiv 1$"
+        ]},
+        { id: 128, kz: "$A \\vee 1$ неге тең?", ru: "Чему равно $A \\vee 1$?", options: [
+            "1",
+            "0",
+            "$A$",
+            "$\\neg A$",
+            "$A \\wedge 1$"
+        ]},
+        { id: 129, kz: "$A \\wedge 0$ неге тең?", ru: "Чему равно $A \\wedge 0$?", options: [
+            "0",
+            "1",
+            "$A$",
+            "$\\neg A$",
+            "$A \\vee 0$"
+        ]},
+        { id: 130, kz: "$A \\wedge 1$ неге тең?", ru: "Чему равно $A \\wedge 1$?", options: [
+            "$A$",
+            "1",
+            "0",
+            "$\\neg A$",
+            "$A \\vee 1$"
+        ]},
+        { id: 131, kz: "$A \\vee 0$ неге тең?", ru: "Чему равно $A \\vee 0$?", options: [
+            "$A$",
+            "0",
+            "1",
+            "$\\neg A$",
+            "$A \\wedge 0$"
+        ]},
+        { id: 132, kz: "$\\neg(A \\rightarrow B)$ формуласы неге тең күшті?", ru: "Чему равносильна формула $\\neg(A \\rightarrow B)$?", options: [
+            "$A \\wedge \\neg B$",
+            "$\\neg A \\wedge B$",
+            "$\\neg A \\vee B$",
+            "$A \\vee \\neg B$",
+            "$\\neg A \\rightarrow \\neg B$"
+        ]},
+        { id: 133, kz: "$A \\oplus A$ неге тең?", ru: "Чему равно $A \\oplus A$?", options: [
+            "0",
+            "1",
+            "$A$",
+            "$\\neg A$",
+            "$2A$"
+        ]},
+        { id: 134, kz: "Берілген ақиқаттық кестесі бойынша $F(x,y)$ функциясының ЖДҚФ (СДНФ) түрін табыңыз:", ru: "По данной таблице истинности найдите СДНФ функции $F(x,y)$:<table class='truth-table'><tr><th>x</th><th>y</th><th>F</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>", options: [
+            "$(\\overline{x} \\wedge \\overline{y}) \\vee (x \\wedge \\overline{y})$",
+            "$(\\overline{x} \\wedge y) \\vee (x \\wedge y)$",
+            "$(x \\wedge y) \\vee (\\overline{x} \\wedge \\overline{y})$",
+            "$(x \\vee y) \\wedge (\\overline{x} \\vee y)$",
+            "$x \\wedge y$"
+        ]},
+        { id: 135, kz: "134-сұрақтағы кесте бойынша $F(x,y)$ функциясын ықшамдаңыз:", ru: "Упростите функцию $F(x,y)$ из таблицы в вопросе 134:", options: [
+            "$\\overline{y}$",
+            "$y$",
+            "$x$",
+            "$\\overline{x}$",
+            "$x \\vee \\overline{y}$"
+        ]},
+        { id: 136, kz: "Берілген ақиқаттық кестесі бойынша $F(x,y)$ функциясының ЖКҚФ (СКНФ) түрін табыңыз:", ru: "По данной таблице истинности найдите СКНФ функции $F(x,y)$:<table class='truth-table'><tr><th>x</th><th>y</th><th>F</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>", options: [
+            "$(x \\vee y) \\wedge (\\overline{x} \\vee \\overline{y})$",
+            "$(\\overline{x} \\vee y) \\wedge (x \\vee \\overline{y})$",
+            "$(x \\wedge y) \\vee (\\overline{x} \\wedge \\overline{y})$",
+            "$(\\overline{x} \\wedge y) \\vee (x \\wedge \\overline{y})$",
+            "$(x \\vee \\overline{y}) \\wedge (x \\vee y)$"
+        ]},
+        { id: 137, kz: "136-сұрақтағы $F(x,y)$ функциясы қай логикалық амалға сәйкес келеді?", ru: "Какой логической операции соответствует функция $F(x,y)$ из вопроса 136?", options: [
+            "$x \\oplus y$ (модуль 2 бойынша қосу / сложение по модулю 2)",
+            "$x \\leftrightarrow y$ (эквиваленттілік / эквивалентность)",
+            "$x \\rightarrow y$ (импликация)",
+            "$x \\wedge y$ (конъюнкция)",
+            "$x \\vee y$ (дизъюнкция)"
+        ]},
+        { id: 138, kz: "Егер $f(x, y, z)$ функциясының вектор-бағаны $(0, 1, 1, 0, 1, 0, 0, 1)$ болса, оның ЖДҚФ (СДНФ)-інде неше элементар конъюнкция болады?", ru: "Если столбец значений функции $f(x, y, z)$ равен $(0, 1, 1, 0, 1, 0, 0, 1)$, сколько элементарных конъюнкций будет в её СДНФ?", options: [
+            "4",
+            "8",
+            "3",
+            "5",
+            "2"
+        ]},
+        { id: 139, kz: "138-сұрақтағы функцияның ЖКҚФ (СКНФ)-інде неше элементар дизъюнкция болады?", ru: "Сколько элементарных дизъюнкций будет в СКНФ функции из вопроса 138?", options: [
+            "4",
+            "8",
+            "3",
+            "5",
+            "1"
+        ]},
+        { id: 140, kz: "Кез келген тепе-тең жалған функцияның (0 константасының) ЖДҚФ-і бар ма?", ru: "Существует ли СДНФ у тождественно ложной функции (константы 0)?", options: [
+            "жоқ, себебі ақиқаттық кестесінде 1 мәні жоқ / нет, так как в таблице истинности нет значений 1",
+            "иә, барлық айнымалылардың қосындысы / да, сумма всех переменных",
+            "иә, 1-ге тең / да, равна 1",
+            "иә, $x \\wedge \\overline{x}$ / да, $x \\wedge \\overline{x}$",
+            "әрқашан бар / всегда существует"
+        ]},
+        { id: 141, kz: "Кез келген тепе-тең ақиқат функцияның (1 константасының) ЖКҚФ-і бар ма?", ru: "Существует ли СКНФ у тождественно истинной функции (константы 1)?", options: [
+            "жоқ, себебі ақиқаттық кестесінде 0 мәні жоқ / нет, так как в таблице истинности нет значений 0",
+            "иә, 0-ге тең / да, равна 0",
+            "иә, $x \\vee \\overline{x}$ / да, $x \\vee \\overline{x}$",
+            "әрқашан бар / всегда существует",
+            "иә, $x \\wedge y$ / да, $x \\wedge y$"
+        ]},
+        { id: 142, kz: "«Егер сан 4-ке бөлінсе, онда ол 2-ге бөлінеді» пікірінің кері пікірі (обратное высказывание) қайсы?", ru: "Какое высказывание является обратным к высказыванию «Если число делится на 4, то оно делится на 2»?", options: [
+            "«Егер сан 2-ге бөлінсе, онда ол 4-ке бөлінеді» / «Если число делится на 2, то оно делится на 4»",
+            "«Егер сан 4-ке бөлінбесе, онда ол 2-ге бөлінбейді» / «Если число не делится на 4, то оно не делится на 2»",
+            "«Егер сан 2-ге бөлінбесе, онда ол 4-ке бөлінбейді» / «Если число не делится на 2, то оно не делится на 4»",
+            "«Сан 4-ке де, 2-ге де бөлінеді» / «Число делится и на 4, и на 2»",
+            "«Сан 2-ге бөлінбейді» / «Число не делится на 2»"
+        ]},
+        { id: 143, kz: "«Егер сан 4-ке бөлінсе, онда ол 2-ге бөлінеді» пікіріне қарама-қарсы пікір (противоположное высказывание) қайсы?", ru: "Какое высказывание является противоположным к высказыванию «Если число делится на 4, то оно делится на 2»?", options: [
+            "«Егер сан 4-ке бөлінбесе, онда ол 2-ге бөлінбейді» / «Если число не делится на 4, то оно не делится на 2»",
+            "«Егер сан 2-ге бөлінсе, онда ол 4-ке бөлінеді» / «Если число делится на 2, то оно делится на 4»",
+            "«Егер сан 2-ге бөлінбесе, онда ол 4-ке бөлінбейді» / «Если число не делится на 2, то оно не делится на 4»",
+            "«Сан 4-ке бөлінеді» / «Число делится на 4»",
+            "«Сан 2-ге бөлінеді» / «Число делится на 2»"
+        ]},
+        { id: 144, kz: "Ақиқат пікір мен оның контрапозитивті пікірінің ақиқаттық мәндері қандай?", ru: "Каковы значения истинности исходного высказывания и контрапозитивного ему высказывания?", options: [
+            "әрқашан бірдей (тең күшті) / всегда одинаковы (равносильны)",
+            "әрқашан қарама-қарсы / всегда противоположны",
+            "ешқашан сәйкес келмейді / никогда не совпадают",
+            "тек жалған болғанда сәйкес келеді / совпадают только при лжи",
+            "тек ақиқат болғанда сәйкес келеді / совпадают только при истине"
+        ]},
+        { id: 145, kz: "Егер $P \\rightarrow Q$ жалған болса, онда $P$ және $Q$ пікірлерінің мәндері қандай?", ru: "Если $P \\rightarrow Q$ ложно, каковы значения высказываний $P$ и $Q$?", options: [
+            "$P = 1, Q = 0$",
+            "$P = 0, Q = 1$",
+            "$P = 0, Q = 0$",
+            "$P = 1, Q = 1$",
+            "анықтау мүмкін емес / определить невозможно"
+        ]},
+        { id: 146, kz: "Егер $P \\vee Q$ жалған болса, онда $P \\wedge Q$ неге тең?", ru: "Если $P \\vee Q$ ложно, чему равно $P \\wedge Q$?", options: [
+            "0 (жалған / ложь)",
+            "1 (ақиқат / истина)",
+            "$P$",
+            "$Q$",
+            "анықталмаған / не определено"
+        ]},
+        { id: 147, kz: "Егер $P \\wedge Q$ ақиқат болса, онда $P \\rightarrow Q$ неге тең?", ru: "Если $P \\wedge Q$ истинно, чему равно $P \\rightarrow Q$?", options: [
+            "1 (ақиқат / истина)",
+            "0 (жалған / ложь)",
+            "$\\neg P$",
+            "$\\neg Q$",
+            "анықталмаған / не определено"
+        ]},
+        { id: 148, kz: "Жегалкин көпмүшелігінде қандай логикалық амалдар қолданылады?", ru: "Какие логические операции используются в полиноме Жегалкина?", options: [
+            "конъюнкция ($\\wedge$), модуль 2 бойынша қосу ($\\oplus$) және 1 константасы / конъюнкция ($\\wedge$), сложение по модулю 2 ($\\oplus$) и константа 1",
+            "дизъюнкция ($\\vee$) және терістеу ($\\neg$) / дизъюнкция ($\\vee$) и отрицание ($\\neg$)",
+            "тек импликация ($\\rightarrow$) / только импликация ($\\rightarrow$)",
+            "тек эквиваленттілік ($\\leftrightarrow$) / только эквивалентность ($\\leftrightarrow$)",
+            "Шеффер штрихы және Пирс стрелкасы / штрих Шеффера и стрелка Пирса"
+        ]},
+        { id: 149, kz: "$x \\vee y$ дизъюнкциясын Жегалкин көпмүшелігі түрінде жазыңыз:", ru: "Запишите дизъюнкцию $x \\vee y$ в виде полинома Жегалкина:", options: [
+            "$x \\oplus y \\oplus (x \\wedge y)$",
+            "$x \\oplus y$",
+            "$1 \\oplus x \\oplus y$",
+            "$x \\wedge y$",
+            "$1 \\oplus (x \\wedge y)$"
+        ]},
+        { id: 150, kz: "$\\neg x$ терістеуін Жегалкин көпмүшелігі түрінде жазыңыз:", ru: "Запишите отрицание $\\neg x$ в виде полинома Жегалкина:", options: [
+            "$x \\oplus 1$",
+            "$x \\oplus 0$",
+            "$x$",
+            "$1$",
+            "$0$"
+        ]},
+
+        // --- РАЗДЕЛ 4: Вопросы 151–200 (Комбинаторные задачи, упрощение булевых функций, предикаты, КНФ/ДНФ) ---
+        { id: 151, kz: "Предикат дегеніміз не?", ru: "Что такое предикат?", options: [
+            "мәндері $\\{0, 1\\}$ жиынында жататын логикалық айнымалылы функция / логическая функция от предметных переменных, принимающая значения из множества $\\{0, 1\\}$",
+            "тек сандық мән қабылдайтын функция / функция, принимающая только числовые значения",
+            "тұрақты пікір / постоянное высказывание",
+            "жиындардың бірігуі / объединение множеств",
+            "графтың төбесі / вершина графа"
+        ]},
+        { id: 152, kz: "$P(x)$ предикаты «$x > 5$» болса, $P(7)$ мәні неге тең?", ru: "Если предикат $P(x)$ означает «$x > 5$», чему равно значение $P(7)$?", options: [
+            "1 (ақиқат / истина)",
+            "0 (жалған / ложь)",
+            "7",
+            "5",
+            "2"
+        ]},
+        { id: 153, kz: "$P(x)$ предикаты «$x$ — жұп сан» болса, $P(9)$ мәні неге тең?", ru: "Если предикат $P(x)$ означает «$x$ — чётное число», чему равно значение $P(9)$?", options: [
+            "0 (жалған / ложь)",
+            "1 (ақиқат / истина)",
+            "9",
+            "2",
+            "анықталмаған / не определено"
+        ]},
+        { id: 154, kz: "Предикаттың ақиқаттық жиыны деп нені айтады?", ru: "Что называется областью истинности предиката?", options: [
+            "предикат ақиқат (1) мәнін қабылдайтын пәндік облыс элементтерінің жиыны / множество элементов предметной области, при которых предикат принимает значение истина (1)",
+            "предикат жалған болатын элементтер жиыны / множество элементов, при которых предикат ложен",
+            "барлық натурал сандар жиыны / множество всех натуральных чисел",
+            "бос жиын / пустое множество",
+            "тек нөлден тұратын жиын / множество, состоящее только из нуля"
+        ]},
+        { id: 155, kz: "Жалпылық кванторы қай таңбамен белгіленеді?", ru: "Каким символом обозначается квантор всеобщности?", options: [
+            "$\\forall$",
+            "$\\exists$",
+            "$\\in$",
+            "$\\subset$",
+            "$\\sum$"
+        ]},
+        { id: 156, kz: "Бар болу (тіршілік ету) кванторы қай таңбамен белгіленеді?", ru: "Каким символом обозначается квантор существования?", options: [
+            "$\\exists$",
+            "$\\forall$",
+            "$\\emptyset$",
+            "$\\cap$",
+            "$\\prod$"
+        ]},
+        { id: 157, kz: "$\\forall x \\, P(x)$ жазбасы нені білдіреді?", ru: "Что означает запись $\\forall x \\, P(x)$?", options: [
+            "«барлық $x$ үшін $P(x)$ ақиқат» / «для всех $x$ истинно $P(x)$»",
+            "«кемінде бір $x$ табылып, $P(x)$ ақиқат болады» / «существует хотя бы один $x$, для которого $P(x)$ истинно»",
+            "«ешбір $x$ үшін $P(x)$ орындалмайды» / «ни для одного $x$ не выполняется $P(x)$»",
+            "«тек бір ғана $x$ бар» / «существует ровно один $x$»",
+            "«$x$ жиынға тиісті емес» / «$x$ не принадлежит множеству»"
+        ]},
+        { id: 158, kz: "$\\exists x \\, P(x)$ жазбасы нені білдіреді?", ru: "Что означает запись $\\exists x \\, P(x)$?", options: [
+            "«кемінде бір $x$ табылып, $P(x)$ ақиқат болады» / «существует хотя бы один $x$, для которого $P(x)$ истинно»",
+            "«барлық $x$ үшін $P(x)$ ақиқат» / «для всех $x$ истинно $P(x)$»",
+            "«барлық $x$ үшін $P(x)$ жалған» / «для всех $x$ ложно $P(x)$»",
+            "«$x$ айнымалысы жоқ» / «переменная $x$ отсутствует»",
+            "«$P(x)$ әрқашан жалған» / «$P(x)$ всегда ложно»"
+        ]},
+        { id: 159, kz: "Кванторларға арналған де Морган заңы: $\\neg(\\forall x \\, P(x))$ неге тең күшті?", ru: "Закон де Моргана для кванторов: чему равносильно $\\neg(\\forall x \\, P(x))$?", options: [
+            "$\\exists x \\, \\neg P(x)$",
+            "$\\forall x \\, \\neg P(x)$",
+            "$\\exists x \\, P(x)$",
+            "$\\forall x \\, P(x)$",
+            "$\\neg \\exists x \\, P(x)$"
+        ]},
+        { id: 160, kz: "Кванторларға арналған де Морган заңы: $\\neg(\\exists x \\, P(x))$ неге тең күшті?", ru: "Закон де Моргана для кванторов: чему равносильно $\\neg(\\exists x \\, P(x))$?", options: [
+            "$\\forall x \\, \\neg P(x)$",
+            "$\\exists x \\, \\neg P(x)$",
+            "$\\forall x \\, P(x)$",
+            "$\\exists x \\, P(x)$",
+            "$\\neg \\forall x \\, P(x)$"
+        ]},
+        { id: 161, kz: "Натурал сандар жиынында $\\forall x \\, (x + 1 > x)$ пікірінің ақиқаттық мәні қандай?", ru: "Каково значение истинности высказывания $\\forall x \\, (x + 1 > x)$ на множестве натуральных чисел?", options: [
+            "1 (ақиқат / истина)",
+            "0 (жалған / ложь)",
+            "анықталмаған / не определено",
+            "тек $x=1$ үшін ақиқат / истинно только для $x=1$",
+            "тек жұп сандар үшін ақиқат / истинно только для чётных чисел"
+        ]},
+        { id: 162, kz: "Нақты сандар жиынында $\\forall x \\, (x^2 > 0)$ пікірінің ақиқаттық мәні қандай?", ru: "Каково значение истинности высказывания $\\forall x \\, (x^2 > 0)$ на множестве действительных чисел?", options: [
+            "0 (жалған, себебі $x=0$ болғанда $0^2 = 0$) / 0 (ложь, так как при $x=0$ получаем $0^2 = 0$)",
+            "1 (ақиқат / истина)",
+            "анықталмаған / не определено",
+            "әрқашан 1 / всегда 1",
+            "тек теріс сандар үшін жалған / ложно только для отрицательных чисел"
+        ]},
+        { id: 163, kz: "Нақты сандар жиынында $\\exists x \\, (x^2 + 1 = 0)$ пікірінің ақиқаттық мәні қандай?", ru: "Каково значение истинности высказывания $\\exists x \\, (x^2 + 1 = 0)$ на множестве действительных чисел?", options: [
+            "0 (жалған / ложь)",
+            "1 (ақиқат / истина)",
+            "анықталмаған / не определено",
+            "тек $x = -1$ үшін ақиқат / истинно только для $x = -1$",
+            "екі түбірі бар / имеет два корня"
+        ]},
+        { id: 164, kz: "Қай айнымалы байланған (связанная) айнымалы деп аталады?", ru: "Какая переменная называется связанной?", options: [
+            "квантордың әсер ету аймағында орналасқан айнымалы / переменная, находящаяся в области действия квантора",
+            "квантормен қамтылмаған айнымалы / переменная, не охваченная квантором",
+            "тек тұрақты сан / только постоянное число",
+            "формулада кездеспейтін айнымалы / переменная, не встречающаяся в формуле",
+            "нөлге тең айнымалы / переменная, равная нулю"
+        ]},
+        { id: 165, kz: "Квантормен байланбаған айнымалы қалай аталады?", ru: "Как называется переменная, не связанная квантором?", options: [
+            "еркін айнымалы / свободная переменная",
+            "тәуелді айнымалы / зависимая переменная",
+            "тұрақты шама / константа",
+            "жалған айнымалы / ложная переменная",
+            "тавтология / тавтология"
+        ]},
+        { id: 166, kz: "Барлық айнымалылары кванторлармен байланған предикат неге айналады?", ru: "Во что превращается предикат, все переменные которого связаны кванторами?", options: [
+            "пікірге (тұрақты ақиқаттық мәні бар сөйлемге) / в высказывание (предложение с определённым значением истинности)",
+            "көпмүшелікке / в многочлен",
+            "матрицаға / в матрицу",
+            "графқа / в граф",
+            "бос жиынға / в пустое множество"
+        ]},
+        { id: 167, kz: "Бульдік функцияны ықшамдаңыз: $(x \\wedge y) \\vee (x \\wedge \\neg y) \\vee (\\neg x \\wedge y)$", ru: "Упростите булеву функцию: $(x \\wedge y) \\vee (x \\wedge \\neg y) \\vee (\\neg x \\wedge y)$", options: [
+            "$x \\vee y$",
+            "$x \\wedge y$",
+            "$\\neg x \\vee \\neg y$",
+            "$1$",
+            "$0$"
+        ]},
+        { id: 168, kz: "Бульдік функцияны ықшамдаңыз: $(x \\vee y) \\wedge (\\neg x \\vee y) \\wedge (x \\vee \\neg y)$", ru: "Упростите булеву функцию: $(x \\vee y) \\wedge (\\neg x \\vee y) \\wedge (x \\vee \\neg y)$", options: [
+            "$x \\wedge y$",
+            "$x \\vee y$",
+            "$\\neg x \\wedge \\neg y$",
+            "$x$",
+            "$y$"
+        ]},
+        { id: 169, kz: "Карно карталары (диаграммы Вейча-Карно) не үшін қолданылады?", ru: "Для чего используются карты Карно (диаграммы Вейча-Карно)?", options: [
+            "бульдік функцияларды минимизациялау (ықшамдау) үшін / для минимизации (упрощения) булевых функций",
+            "графтың қысқа жолын табу үшін / для нахождения кратчайшего пути в графе",
+            "комбинаторикалық есептерді шешу үшін / для решения комбинаторных задач",
+            "матрицаларды көбейту үшін / для умножения матриц",
+            "ықтималдықты есептеу үшін / для вычисления вероятности"
+        ]},
+        { id: 170, kz: "Квайн-МакКласки әдісі қандай мақсатта қолданылады?", ru: "С какой целью применяется метод Квайна-МакКласки?", options: [
+            "бульдік функциялардың минималды ДҚФ (ДНФ) түрін табу үшін / для нахождения минимальной ДНФ булевых функций",
+            "теңдеулер жүйесін шешу үшін / для решения систем уравнений",
+            "графтарды бояу үшін / для раскраски графов",
+            "жиындарды қиылыстыру үшін / для пересечения множеств",
+            "кванторларды алып тастау үшін / для снятия кванторов"
+        ]},
+        { id: 171, kz: "6 түрлі гүлден 3 гүлді неше тәсілмен таңдауға болады?", ru: "Сколькими способами можно выбрать 3 цветка из 6 различных цветов?", options: [
+            "20",
+            "120",
+            "18",
+            "216",
+            "36"
+        ]},
+        { id: 172, kz: "5 спортшы жүгіру жарысына қатысуда. Алтын, күміс және қола медальдарды неше тәсілмен үлестіруге болады?", ru: "В забеге участвуют 5 спортсменов. Сколькими способами можно распределить золотую, серебряную и бронзовую медали?", options: [
+            "60",
+            "10",
+            "125",
+            "15",
+            "20"
+        ]},
+        { id: 173, kz: "Құпия сөз (пароль) 4 цифрдан тұрады (0-ден 9-ға дейінгі цифрлар қайталана алады). Барлығы неше түрлі пароль құруға болады?", ru: "Пароль состоит из 4 цифр (цифры от 0 до 9 могут повторяться). Сколько всего различных паролей можно составить?", options: [
+            "$10^4 = 10000$",
+            "$A_{10}^4 = 5040$",
+            "$C_{10}^4 = 210$",
+            "$4^{10}$",
+            "$40$"
+        ]},
+        { id: 174, kz: "Алдыңғы есепте (173-сұрақ) цифрлары қайталанбайтын неше 4 таңбалы пароль құруға болады?", ru: "В предыдущей задаче (вопрос 173) сколько 4-значных паролей без повторения цифр можно составить?", options: [
+            "$A_{10}^4 = 5040$",
+            "$10^4 = 10000$",
+            "$C_{10}^4 = 210$",
+            "$24$",
+            "$1000$"
+        ]},
+        { id: 175, kz: "8 ер адам және 5 әйел адамнан 3 ер адам мен 2 әйел адамнан тұратын комиссияны неше тәсілмен құруға болады?", ru: "Из 8 мужчин и 5 женщин сколькими способами можно составить комиссию из 3 мужчин и 2 женщин?", options: [
+            "$C_8^3 \\cdot C_5^2 = 560$",
+            "$C_8^3 + C_5^2 = 66$",
+            "$A_8^3 \\cdot A_5^2 = 6720$",
+            "$C_{13}^5 = 1287$",
+            "$8 \\cdot 5 = 40$"
+        ]},
+        { id: 176, kz: "Бинарлық қатынас (бинарное отношение) $R$ дегеніміз не?", ru: "Что такое бинарное отношение $R$ на множестве $A$?", options: [
+            "$A \\times A$ декарттық көбейтіндісінің кез келген ішкі жиыны / любое подмножество декартова произведения $A \\times A$",
+            "$A$ жиынының бос ішкі жиыны / пустое подмножество множества $A$",
+            "$A$ жиынының элементтер саны / число элементов множества $A$",
+            "$A \\cup A$ жиыны / множество $A \\cup A$",
+            "екі санның қосындысы / сумма двух чисел"
+        ]},
+        { id: 177, kz: "$A$ жиынындағы $R$ бинарлық қатынасы рефлексивті деп аталады, егер...", ru: "Бинарное отношение $R$ на множестве $A$ называется рефлексивным, если...", options: [
+            "кез келген $a \\in A$ үшін $(a, a) \\in R$ болса / для любого $a \\in A$ выполняется $(a, a) \\in R$",
+            "$(a, b) \\in R \\Rightarrow (b, a) \\in R$ болса / из $(a, b) \\in R$ следует $(b, a) \\in R$",
+            "$(a, b) \\in R$ және $(b, c) \\in R \\Rightarrow (a, c) \\in R$ болса / из $(a, b) \\in R$ и $(b, c) \\in R$ следует $(a, c) \\in R$",
+            "ешбір $a$ үшін $(a, a) \\notin R$ болса / ни для какого $a$ не выполняется $(a, a) \\in R$",
+            "$R = \\emptyset$ болса / $R = \\emptyset$"
+        ]},
+        { id: 178, kz: "$A$ жиынындағы $R$ бинарлық қатынасы симметриялы деп аталады, егер...", ru: "Бинарное отношение $R$ на множестве $A$ называется симметричным, если...", options: [
+            "$(a, b) \\in R \\Rightarrow (b, a) \\in R$ болса / из $(a, b) \\in R$ следует $(b, a) \\in R$",
+            "кез келген $a \\in A$ үшін $(a, a) \\in R$ болса / для любого $a \\in A$ выполняется $(a, a) \\in R$",
+            "$(a, b) \\in R$ және $(b, a) \\in R \\Rightarrow a = b$ болса / из $(a, b) \\in R$ и $(b, a) \\in R$ следует $a = b$",
+            "$(a, b) \\in R$ және $(b, c) \\in R \\Rightarrow (a, c) \\in R$ болса / из $(a, b) \\in R$ и $(b, c) \\in R$ следует $(a, c) \\in R$",
+            "$R = A \\times A$ болса / $R = A \\times A$"
+        ]},
+        { id: 179, kz: "$A$ жиынындағы $R$ бинарлық қатынасы транзитивті деп аталады, егер...", ru: "Бинарное отношение $R$ на множестве $A$ называется транзитивным, если...", options: [
+            "$(a, b) \\in R$ және $(b, c) \\in R \\Rightarrow (a, c) \\in R$ болса / из $(a, b) \\in R$ и $(b, c) \\in R$ следует $(a, c) \\in R$",
+            "$(a, b) \\in R \\Rightarrow (b, a) \\in R$ болса / из $(a, b) \\in R$ следует $(b, a) \\in R$",
+            "$(a, a) \\in R$ болса / выполняется $(a, a) \\in R$",
+            "$a = b$ болса / $a = b$",
+            "$(a, c) \\notin R$ болса / $(a, c) \\notin R$"
+        ]},
+        { id: 180, kz: "Эквиваленттілік қатынасы қандай үш қасиетке ие болуы керек?", ru: "Какими тремя свойствами должно обладать отношение эквивалентности?", options: [
+            "рефлексивтілік, симметриялылық, транзитивтілік / рефлексивность, симметричность, транзитивность",
+            "антирефлексивтілік, антисимметриялылық, транзитивтілік / антирефлексивность, антисимметричность, транзитивность",
+            "рефлексивтілік, антисимметриялылық, транзитивтілік / рефлексивность, антисимметричность, транзитивность",
+            "тек рефлексивтілік және симметриялылық / только рефлексивность и симметричность",
+            "тек транзитивтілік / только транзитивность"
+        ]},
+        { id: 181, kz: "Жартылай реттілік қатынасы қандай қасиеттерге ие?", ru: "Какими свойствами обладает отношение частичного порядка?", options: [
+            "рефлексивтілік, антисимметриялылық, транзитивтілік / рефлексивность, антисимметричность, транзитивность",
+            "рефлексивтілік, симметриялылық, транзитивтілік / рефлексивность, симметричность, транзитивность",
+            "антирефлексивтілік, симметриялылық / антирефлексивность, симметричность",
+            "тек симметриялылық / только симметричность",
+            "тек рефлексивтілік / только рефлексивность"
+        ]},
+        { id: 182, kz: "Сандар жиынындағы «$\\le$» (кем немесе тең) қатынасы қандай қатынас болып табылады?", ru: "Каким отношением является «$\\le$» (меньше или равно) на множестве чисел?", options: [
+            "реттілік қатынасы / отношением порядка",
+            "эквиваленттілік қатынасы / отношением эквивалентности",
+            "симметриялы қатынас / симметричным отношением",
+            "антирефлексивті қатынас / антирефлексивным отношением",
+            "бос қатынас / пустым отношением"
+        ]},
+        { id: 183, kz: "Түзулер жиынындағы «параллельдік» қатынасы қандай қатынасқа мысал бола алады?", ru: "Примером какого отношения является отношение «параллельности» на множестве прямых?", options: [
+            "эквиваленттілік қатынасы / отношения эквивалентности",
+            "қатаң реттілік қатынасы / отношения строгого порядка",
+            "антисимметриялы қатынас / антисимметричного отношения",
+            "антирефлексивті қатынас / антирефлексивного отношения",
+            "функционалдық қатынас / функционального отношения"
+        ]},
+        { id: 184, kz: "$f: A \\to B$ бейнелеуі инъективті деп аталады, егер...", ru: "Отображение $f: A \\to B$ называется инъективным, если...", options: [
+            "$A$ жиынының әртүрлі элементтеріне $B$ жиынының әртүрлі элементтері сәйкес келсе ($x_1 \\ne x_2 \\Rightarrow f(x_1) \\ne f(x_2)$) / разным элементам $A$ соответствуют разные элементы $B$",
+            "$B$ жиынының әрбір элементінің түпбейнесі болса / каждый элемент $B$ имеет прообраз",
+            "$A$ жиынының барлық элементтері бір нүктеге бейнеленсе / все элементы $A$ переходят в одну точку",
+            "$A = B$ болса / $A = B$",
+            "$B = \\emptyset$ болса / $B = \\emptyset$"
+        ]},
+        { id: 185, kz: "$f: A \\to B$ бейнелеуі сюръективті деп аталады, егер...", ru: "Отображение $f: A \\to B$ называется сюръективным, если...", options: [
+            "$B$ жиынының әрбір элементі $A$ жиынының кемінде бір элементінің бейнесі болса ($f(A) = B$) / каждый элемент множества $B$ является образом хотя бы одного элемента множества $A$",
+            "$x_1 \\ne x_2 \\Rightarrow f(x_1) \\ne f(x_2)$ болса / из $x_1 \\ne x_2$ следует $f(x_1) \\ne f(x_2)$",
+            "$f(A) = \\emptyset$ болса / $f(A) = \\emptyset$",
+            "$|A| < |B|$ болса / $|A| < |B|$",
+            "кері бейнелеуі болмаса / не существует обратного отображения"
+        ]},
+        { id: 186, kz: "Бір мезгілде әрі инъективті, әрі сюръективті болатын бейнелеу қалай аталады?", ru: "Как называется отображение, являющееся одновременно и инъективным, и сюръективным?", options: [
+            "биекция (өзара бірмәнді сәйкестік) / биекция (взаимно однозначное соответствие)",
+            "проекция / проекция",
+            "композиция / композиция",
+            "инверсия / инверсия",
+            "конъюнкция / конъюнкция"
+        ]},
+        { id: 187, kz: "Егер $f: A \\to B$ биекция болса және $A, B$ ақырлы жиындар болса, онда...", ru: "Если $f: A \\to B$ — биекция и $A, B$ — конечные множества, то...", options: [
+            "$|A| = |B|$",
+            "$|A| > |B|$",
+            "$|A| < |B|$",
+            "$|A| = 0$",
+            "$|B| = 1$"
+        ]},
+        { id: 188, kz: "Дирихле принципі қалай тұжырымдалады?", ru: "Как формулируется принцип Дирихле?", options: [
+            "Егер $n+1$ қоянды $n$ торға отырғызса, онда кемінде бір торда кемінде 2 қоян болады / Если посадить $n+1$ кролика в $n$ клеток, то хотя бы в одной клетке окажется не менее 2 кроликов",
+            "Әр торда тек 1 қоян болады / В каждой клетке будет ровно 1 кролик",
+            "Бір тор міндетті түрде бос қалады / Одна клетка обязательно останется пустой",
+            "Қояндар саны торлар санына тең / Число кроликов равно числу клеток",
+            "Барлық қояндар бір торға сыймайды / Все кролики не поместятся в одну клетку"
+        ]},
+        { id: 189, kz: "Топта 13 студент бар. Дирихле принципі бойынша олардың ішінде кемінде неше студент бір айда туылған?", ru: "В группе 13 студентов. По принципу Дирихле, по крайней мере сколько из них родились в одном месяце?", options: [
+            "2",
+            "3",
+            "1",
+            "4",
+            "12"
+        ]},
+        { id: 190, kz: "Қараңғы бөлмедегі жәшікте 10 қара және 10 ақ шұлық жатыр. Бір түсті екі шұлықты кепілді түрде алу үшін қарамай кемінде неше шұлық алу керек?", ru: "В тёмной комнате в ящике лежат 10 чёрных и 10 белых носков. Сколько носков нужно вытащить наугад, чтобы гарантированно получить пару одного цвета?", options: [
+            "3",
+            "2",
+            "11",
+            "10",
+            "4"
+        ]},
+        { id: 191, kz: "Қосындының ережесі: егер $A_1, A_2, A_3$ қиылыспайтын жиындар болса, $|A_1 \\cup A_2 \\cup A_3|$ неге тең?", ru: "Правило суммы: если $A_1, A_2, A_3$ — попарно непересекающиеся множества, чему равно $|A_1 \\cup A_2 \\cup A_3|$?", options: [
+            "$|A_1| + |A_2| + |A_3|$",
+            "$|A_1| \\cdot |A_2| \\cdot |A_3|$",
+            "$|A_1| + |A_2| - |A_3|$",
+            "$0$",
+            "$3$"
+        ]},
+        { id: 192, kz: "Рекурренттік қатынас дегеніміз не?", ru: "Что такое рекуррентное соотношение?", options: [
+            "тізбектің әрбір келесі мүшесін алдыңғы мүшелері арқылы өрнектейтін формула / формула, выражающая каждый следующий член последовательности через предыдущие",
+            "тізбектің тек бірінші мүшесі / только первый член последовательности",
+            "геометриялық прогрессияның қосындысы / сумма геометрической прогрессии",
+            "логикалық тавтология / логическая тавтология",
+            "матрицаның ізі / след матрицы"
+        ]},
+        { id: 193, kz: "Фибоначчи тізбегінің рекурренттік формуласы қайсы?", ru: "Какова рекуррентная формула последовательности Фибоначчи?", options: [
+            "$F_n = F_{n-1} + F_{n-2}$",
+            "$F_n = F_{n-1} \\cdot F_{n-2}$",
+            "$F_n = 2F_{n-1}$",
+            "$F_n = F_{n-1} - F_{n-2}$",
+            "$F_n = n \\cdot F_{n-1}$"
+        ]},
+        { id: 194, kz: "Фибоначчи сандарының бастапқы мүшелері $F_1 = 1, F_2 = 1$ болса, $F_7$ неге тең?", ru: "Если начальные члены чисел Фибоначчи $F_1 = 1, F_2 = 1$, чему равно $F_7$?", options: [
+            "13",
+            "8",
+            "21",
+            "5",
+            "34"
+        ]},
+        { id: 195, kz: "Ханой мұнарасы есебінде $n$ дискіні бір өзектен екіншісіне көшіру үшін ең аз дегенде неше жүріс жасау керек?", ru: "В задаче о Ханойской башне какое минимальное число ходов требуется для переноса $n$ дисков с одного стержня на другой?", options: [
+            "$2^n - 1$",
+            "$2^n$",
+            "$n^2 - 1$",
+            "$n!$",
+            "$2n + 1$"
+        ]},
+        { id: 196, kz: "3 дискілі Ханой мұнарасын шешу үшін ең аз дегенде неше жүріс қажет?", ru: "Сколько минимально ходов необходимо для решения Ханойской башни с 3 дисками?", options: [
+            "7",
+            "8",
+            "6",
+            "9",
+            "15"
+        ]},
+        { id: 197, kz: "Алгоритмнің уақытша күрделілігін бағалау үшін қандай белгілеу қолданылады?", ru: "Какое обозначение используется для асимптотической оценки верхней границы временной сложности алгоритма?", options: [
+            "$O(f(n))$ («О-үлкен» / «O-большое»)",
+            "$\\emptyset$",
+            "$\\forall$",
+            "$\\exists$",
+            "$\\cap$"
+        ]},
+        { id: 198, kz: "Екілік іздеу (бинарный поиск) алгоритмінің уақытша күрделілігі қандай?", ru: "Какова временная сложность алгоритма двоичного (бинарного) поиска?", options: [
+            "$O(\\log_2 n)$",
+            "$O(n^2)$",
+            "$O(2^n)$",
+            "$O(n!)$",
+            "$O(n)$"
+        ]},
+        { id: 199, kz: "Евклид алгоритмі нені табу үшін қолданылады?", ru: "Для нахождения чего используется алгоритм Евклида?", options: [
+            "екі бүтін санның ең үлкен ортақ бөлгішін (ЕҮОБ / НОД) / наибольшего общего делителя (НОД) двух целых чисел",
+            "екі санның ең кіші ортақ еселігін / наименьшего общего кратного",
+            "жай сандардың санын / количества простых чисел",
+            "квадрат түбірді / квадратного корня",
+            "матрицаның рангісін / ранга матрицы"
+        ]},
+        { id: 200, kz: "ЕҮОБ(48, 18) неге тең?", ru: "Чему равен НОД(48, 18)?", options: [
+            "6",
+            "12",
+            "3",
+            "9",
+            "18"
+        ]},
+
+        // --- РАЗДЕЛ 5: Вопросы 201–250 (СДНФ/СКНФ, кванторы, теория графов, матрицы смежности и инцидентности) ---
+        { id: 201, kz: "Граф $G = (V, E)$ дегеніміз не?", ru: "Что такое граф $G = (V, E)$?", options: [
+            "төбелер жиыны $V$ мен қабырғалар жиыны $E$-ден тұратын құрылым / структура, состоящая из множества вершин $V$ и множества рёбер $E$",
+            "тек сандар тізбегі / только последовательность чисел",
+            "тек матрица / только матрица",
+            "логикалық формула / логическая формула",
+            "интегралдық қосынды / интегральная сумма"
+        ]},
+        { id: 202, kz: "Ұштары бір төбеге (өз-өзіне) тірелетін қабырға қалай аталады?", ru: "Как называется ребро, концы которого совпадают (соединяет вершину саму с собой)?", options: [
+            "ілмек (петля)",
+            "еселі қабырға / кратное ребро",
+            "көпір / мост",
+            "хорда / хорда",
+            "цикл / цикл"
+        ]},
+        { id: 203, kz: "Бірдей екі төбені қосатын екі немесе одан да көп қабырғалар қалай аталады?", ru: "Как называются два или более ребра, соединяющих одну и ту же пару вершин?", options: [
+            "еселі (параллель) қабырғалар / кратные (параллельные) рёбра",
+            "ілмектер / петли",
+            "оқшауланған төбелер / изолированные вершины",
+            "аспалы төбелер / висячие вершины",
+            "бағытталған доғалар / ориентированные дуги"
+        ]},
+        { id: 204, kz: "Граф төбесінің дәрежесі $\\deg(v)$ дегеніміз не?", ru: "Что такое степень вершины графа $\\deg(v)$?", options: [
+            "осы төбеге инцидентті (тиісті) қабырғалар саны (ілмек екі рет саналады) / число рёбер, инцидентных этой вершине (петля считается дважды)",
+            "графтағы барлық төбелер саны / общее число вершин в графе",
+            "графтағы барлық қабырғалар саны / общее число рёбер в графе",
+            "оқшауланған төбелер саны / число изолированных вершин",
+            "циклдер саны / число циклов"
+        ]},
+        { id: 205, kz: "Дәрежесі 0-ге тең төбе қалай аталады?", ru: "Как называется вершина графа, степень которой равна 0?", options: [
+            "оқшауланған төбе / изолированная вершина",
+            "аспалы төбе / висячая вершина",
+            "орталық төбе / центральная вершина",
+            "жұп төбе / чётная вершина",
+            "түбірлік төбе / корневая вершина"
+        ]},
+        { id: 206, kz: "Дәрежесі 1-ге тең төбе қалай аталады?", ru: "Как называется вершина графа, степень которой равна 1?", options: [
+            "аспалы (соңғы) төбе / висячая (концевая) вершина",
+            "оқшауланған төбе / изолированная вершина",
+            "ілмекті төбе / вершина с петлёй",
+            "толық төбе / полная вершина",
+            "жабық төбе / закрытая вершина"
+        ]},
+        { id: 207, kz: "Қол алысу леммасы (лемма о рукопожатиях) қалай тұжырымдалады?", ru: "Как формулируется лемма о рукопожатиях?", options: [
+            "Графтың барлық төбелерінің дәрежелерінің қосындысы қабырғалар санының екі еселенгеніне тең: $\\sum \\deg(v_i) = 2|E|$ / Сумма степеней всех вершин графа равна удвоенному числу его рёбер: $\\sum \\deg(v_i) = 2|E|$",
+            "Төбелер дәрежелерінің қосындысы қабырғалар санына тең / Сумма степеней вершин равна числу рёбер",
+            "Тақ дәрежелі төбелер саны әрқашан тақ болады / Число вершин нечётной степени всегда нечётно",
+            "Барлық төбелердің дәрежелері тең / Степени всех вершин равны",
+            "Қабырғалар саны төбелер санынан әрқашан үлкен / Число рёбер всегда больше числа вершин"
+        ]},
+        { id: 208, kz: "Кез келген графта тақ дәрежелі төбелердің саны қандай болады?", ru: "Каким всегда является число вершин нечётной степени в любом графе?", options: [
+            "жұп сан / чётным числом",
+            "тақ сан / нечётным числом",
+            "әрқашан 0 / всегда равно 0",
+            "әрқашан 1 / всегда равно 1",
+            "жай сан / простым числом"
+        ]},
+        { id: 209, kz: "Графта 6 қабырға бар болса, оның барлық төбелерінің дәрежелерінің қосындысы неге тең?", ru: "Если в графе 6 рёбер, чему равна сумма степеней всех его вершин?", options: [
+            "12",
+            "6",
+            "3",
+            "36",
+            "18"
+        ]},
+        { id: 210, kz: "Бағытталмаған қарапайым графтың сыбайластық (смежность) матрицасы қандай қасиетке ие?", ru: "Каким свойством обладает матрица смежности неориентированного простого графа?", options: [
+            "бас диагоналі бойынша симметриялы және бас диагоналінде нөлдер тұрады / симметрична относительно главной диагонали и на главной диагонали стоят нули",
+            "әрқашан бірлік матрица / всегда единичная матрица",
+            "тікбұрышты матрица / прямоугольная матрица",
+            "тек $-1$ және $1$ сандарынан тұрады / состоит только из $-1$ и $1$",
+            "симметриялы емес / несимметрична"
+        ]},
+        { id: 211, kz: "Графтың инциденттілік матрицасының өлшемі қандай?", ru: "Каков размер матрицы инцидентности графа с $n$ вершинами и $m$ рёбрами?", options: [
+            "$n \\times m$ (төбелер саны $\\times$ қабырғалар саны) / $n \\times m$ (число вершин $\\times$ число рёбер)",
+            "$n \\times n$",
+            "$m \\times m$",
+            "$2n \\times 2m$",
+            "$n \\times 1$"
+        ]},
+        { id: 212, kz: "Бағытталмаған графтың инциденттілік матрицасының әрбір бағанында (ілмек болмаса) неше бірлік (1) тұрады?", ru: "Сколько единиц (1) стоит в каждом столбце матрицы инцидентности неориентированного графа (без петель)?", options: [
+            "2",
+            "1",
+            "0",
+            "3",
+            "$n$"
+        ]},
+        { id: 213, kz: "Бағытталған графтың (орграфтың) инциденттілік матрицасында доғаның басы (шығатын төбесі) және ұшы (кіретін төбесі) қалай белгіленеді?", ru: "Как в матрице инцидентности ориентированного графа обозначаются начало (исходящая вершина) и конец (входящая вершина) дуги?", options: [
+            "басы $-1$ (немесе $+1$), ұшы $+1$ (немесе $-1$), басқалары $0$ / начало $-1$ (или $+1$), конец $+1$ (или $-1$), остальные $0$",
+            "екі ұшы да $1$ / оба конца $1$",
+            "екі ұшы да $0$ / оба конца $0$",
+            "тек диагональда $1$ / только на диагонали $1$",
+            "барлық элементтері $2$ / все элементы равны $2$"
+        ]},
+        { id: 214, kz: "Бағытталмаған графтың сыбайластық матрицасы берілген. Графта неше төбе бар?", ru: "Дана матрица смежности графа:<br>$$A = \\begin{pmatrix} 1 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{pmatrix}$$<br>Сколько вершин в графе?", options: [
+            "4",
+            "8",
+            "16",
+            "10",
+            "3"
+        ]},
+        { id: 215, kz: "Орграфтың сыбайластық матрицасы берілген. Графта неше доға (бағытталған қабырға) бар?", ru: "Дана матрица смежности орграфа:<br>$$A = \\begin{pmatrix} 1 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 1 & 1 & 1 \\end{pmatrix}$$<br>Сколько дуг (ориентированных рёбер) в орграфе?", options: [
+            "11",
+            "10",
+            "12",
+            "4",
+            "16"
+        ]},
+        { id: 216, kz: "214-сұрақтағы сыбайластық матрицасы бойынша орграфта неше ілмек (петля) бар?", ru: "По матрице смежности из вопроса 214 сколько петель в орграфе?<br>$$A = \\begin{pmatrix} 1 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{pmatrix}$$", options: [
+            "3",
+            "4",
+            "2",
+            "1",
+            "0"
+        ]},
+        { id: 217, kz: "214-сұрақтағы матрица бойынша 1-ші төбенің шығыс дәрежесі $\\deg^+(v_1)$ неге тең?", ru: "По матрице из вопроса 214 чему равна полустепень исхода $\\deg^+(v_1)$ первой вершины?<br>$$A = \\begin{pmatrix} 1 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{pmatrix}$$", options: [
+            "3",
+            "2",
+            "4",
+            "1",
+            "0"
+        ]},
+        { id: 218, kz: "Орграф төбесінің шығыс дәрежесі $\\deg^+(v)$ матрица бойынша қалай анықталады?", ru: "Как по матрице смежности определяется полустепень исхода $\\deg^+(v_i)$ вершины орграфа?", options: [
+            "$i$-ші жолдағы бірліктердің қосындысына тең / равна сумме единиц в $i$-й строке",
+            "$i$-ші бағандағы бірліктердің қосындысына тең / равна сумме единиц в $i$-м столбце",
+            "матрицадағы барлық нөлдер санына тең / равна числу всех нулей в матрице",
+            "бас диагональ элементтерінің қосындысына тең / равна сумме элементов главной диагонали",
+            "матрицаның анықтауышына тең / равна определителю матрицы"
+        ]},
+        { id: 219, kz: "Орграф төбесінің кіріс дәрежесі $\\deg^-(v)$ матрица бойынша қалай анықталады?", ru: "Как по матрице смежности определяется полустепень захода $\\deg^-(v_j)$ вершины орграфа?", options: [
+            "$j$-ші бағандағы бірліктердің қосындысына тең / равна сумме единиц в $j$-м столбце",
+            "$j$-ші жолдағы бірліктердің қосындысына тең / равна сумме единиц в $j$-й строке",
+            "матрицадағы барлық бірліктер санына тең / равна числу всех единиц в матрице",
+            "бас диагональ элементтерінің көбейтіндісіне тең / равна произведению элементов главной диагонали",
+            "нөлге тең / равна нулю"
+        ]},
+        { id: 220, kz: "Берілген матрица бойынша 2-ші төбенің кіріс дәрежесі $\\deg^-(v_2)$ неге тең?", ru: "По данной матрице смежности чему равна полустепень захода $\\deg^-(v_2)$ второй вершины?<br>$$A = \\begin{pmatrix} 1 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{pmatrix}$$", options: [
+            "3",
+            "2",
+            "1",
+            "4",
+            "0"
+        ]},
+        { id: 221, kz: "220-сұрақтағы матрица бойынша 3-ші төбенің шығыс дәрежесі $\\deg^+(v_3)$ неге тең?", ru: "По матрице из вопроса 220 чему равна полустепень исхода $\\deg^+(v_3)$ третьей вершины?", options: [
+            "2",
+            "3",
+            "1",
+            "4",
+            "0"
+        ]},
+        { id: 222, kz: "220-сұрақтағы матрица бойынша 3-ші төбенің кіріс дәрежесі $\\deg^-(v_3)$ неге тең?", ru: "По матрице из вопроса 220 чему равна полустепень захода $\\deg^-(v_3)$ третьей вершины?", options: [
+            "2",
+            "3",
+            "1",
+            "4",
+            "0"
+        ]},
+        { id: 223, kz: "Берілген сыбайластық матрицасы бойынша орграфта неше ілмек бар?", ru: "По данной матрице смежности сколько петель в орграфе?<br>$$A = \\begin{pmatrix} 0 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{pmatrix}$$", options: [
+            "2",
+            "3",
+            "1",
+            "4",
+            "0"
+        ]},
+        { id: 224, kz: "Берілген сыбайластық матрицасы бойынша орграфта неше ілмек бар?", ru: "По данной матрице смежности сколько петель в орграфе?<br>$$A = \\begin{pmatrix} 0 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{pmatrix}$$", options: [
+            "1",
+            "2",
+            "3",
+            "0",
+            "4"
+        ]},
+        { id: 225, kz: "Берілген сыбайластық матрицасы бойынша орграфта неше ілмек бар?", ru: "По данной матрице смежности сколько петель в орграфе?<br>$$A = \\begin{pmatrix} 0 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 0 \\end{pmatrix}$$", options: [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+        ]},
+        { id: 226, kz: "220-сұрақтағы матрица бойынша 4-ші төбенің шығыс дәрежесі $\\deg^+(v_4)$ неге тең?", ru: "По матрице из вопроса 220 чему равна полустепень исхода $\\deg^+(v_4)$ четвёртой вершины?<br>$$A = \\begin{pmatrix} 1 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{pmatrix}$$", options: [
+            "4",
+            "3",
+            "2",
+            "1",
+            "0"
+        ]},
+        { id: 227, kz: "220-сұрақтағы матрица бойынша 4-ші төбенің кіріс дәрежесі $\\deg^-(v_4)$ неге тең?", ru: "По матрице из вопроса 220 чему равна полустепень захода $\\deg^-(v_4)$ четвёртой вершины?", options: [
+            "3",
+            "4",
+            "2",
+            "1",
+            "0"
+        ]},
+        { id: 228, kz: "220-сұрақтағы матрица бойынша 1-ші төбенің кіріс дәрежесі $\\deg^-(v_1)$ неге тең?", ru: "По матрице из вопроса 220 чему равна полустепень захода $\\deg^-(v_1)$ первой вершины?", options: [
+            "3",
+            "2",
+            "4",
+            "1",
+            "0"
+        ]},
+        { id: 229, kz: "220-сұрақтағы матрица бойынша 2-ші төбенің шығыс дәрежесі $\\deg^+(v_2)$ неге тең?", ru: "По матрице из вопроса 220 чему равна полустепень исхода $\\deg^+(v_2)$ второй вершины?", options: [
+            "2",
+            "3",
+            "1",
+            "4",
+            "0"
+        ]},
+        { id: 230, kz: "220-сұрақтағы матрица бойынша барлық доғалар саны неге тең?", ru: "По матрице из вопроса 220 чему равно общее число дуг в орграфе?<br>$$A = \\begin{pmatrix} 1 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{pmatrix}$$", options: [
+            "10",
+            "11",
+            "9",
+            "12",
+            "8"
+        ]},
+        { id: 231, kz: "Берілген $5 \\times 5$ сыбайластық матрицасы бойынша орграфта неше төбе бар?", ru: "По данной матрице смежности $5 \\times 5$ сколько вершин в орграфе?<br>$$A = \\begin{pmatrix} 1 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 & 1 \\\\ 1 & 1 & 1 & 1 & 0 \\\\ 1 & 1 & 1 & 1 & 0 \\end{pmatrix}$$", options: [
+            "5",
+            "10",
+            "25",
+            "14",
+            "4"
+        ]},
+        { id: 232, kz: "231-сұрақтағы матрица бойынша орграфта неше ілмек бар?", ru: "По матрице из вопроса 231 сколько петель в орграфе?<br>$$A = \\begin{pmatrix} 1 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 & 1 \\\\ 1 & 1 & 1 & 1 & 0 \\\\ 1 & 1 & 1 & 1 & 0 \\end{pmatrix}$$", options: [
+            "2",
+            "3",
+            "1",
+            "4",
+            "5"
+        ]},
+        { id: 233, kz: "231-сұрақтағы матрица бойынша 1-ші төбенің шығыс дәрежесі $\\deg^+(v_1)$ неге тең?", ru: "По матрице из вопроса 231 чему равна полустепень исхода $\\deg^+(v_1)$ первой вершины?", options: [
+            "2",
+            "3",
+            "1",
+            "4",
+            "0"
+        ]},
+        { id: 234, kz: "Эйлерлік цикл дегеніміз не?", ru: "Что такое эйлеров цикл в графе?", options: [
+            "графтың барлық қабырғаларын дәл бір реттен басып өтетін тұйық маршрут / замкнутый маршрут, проходящий по всем рёбрам графа ровно по одному разу",
+            "графтың барлық төбелерін дәл бір реттен басып өтетін қарапайым цикл / простой цикл, проходящий через все вершины графа ровно по одному разу",
+            "ең қысқа цикл / кратчайший цикл",
+            "ұзындығы 3-ке тең цикл / цикл длины 3",
+            "ілмек / петля"
+        ]},
+        { id: 235, kz: "Байланысты бағытталмаған графта эйлерлік цикл болуы үшін қандай шарт қажетті және жеткілікті?", ru: "Какое условие необходимо и достаточно для существования эйлерова цикла в связном неориентированном графе?", options: [
+            "барлық төбелердің дәрежелері жұп сан болуы керек / степени всех вершин должны быть чётными",
+            "барлық төбелердің дәрежелері тақ сан болуы керек / степени всех вершин должны быть нечётными",
+            "граф толық болуы керек / граф должен быть полным",
+            "граф ағаш болуы керек / граф должен быть деревом",
+            "графта ілмектер болмауы керек / в графе не должно быть петель"
+        ]},
+        { id: 236, kz: "231-сұрақтағы матрица бойынша 1-ші төбенің кіріс дәрежесі $\\deg^-(v_1)$ неге тең?", ru: "По матрице из вопроса 231 чему равна полустепень захода $\\deg^-(v_1)$ первой вершины?<br>$$A = \\begin{pmatrix} 1 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 & 1 \\\\ 1 & 1 & 1 & 1 & 0 \\\\ 1 & 1 & 1 & 1 & 0 \\end{pmatrix}$$", options: [
+            "3",
+            "2",
+            "1",
+            "4",
+            "5"
+        ]},
+        { id: 237, kz: "231-сұрақтағы матрица бойынша 2-ші төбенің жалпы дәрежесі $\\deg(v_2) = \\deg^+(v_2) + \\deg^-(v_2)$ неге тең?", ru: "По матрице из вопроса 231 чему равна общая степень $\\deg(v_2) = \\deg^+(v_2) + \\deg^-(v_2)$ второй вершины?", options: [
+            "4",
+            "2",
+            "5",
+            "3",
+            "1"
+        ]},
+        { id: 238, kz: "231-сұрақтағы матрица бойынша 3-ші төбенің шығыс дәрежесі $\\deg^+(v_3)$ неге тең?", ru: "По матрице из вопроса 231 чему равна полустепень исхода $\\deg^+(v_3)$ третьей вершины?", options: [
+            "2",
+            "3",
+            "4",
+            "1",
+            "0"
+        ]},
+        { id: 239, kz: "231-сұрақтағы матрица бойынша 3-ші төбенің кіріс дәрежесі $\\deg^-(v_3)$ неге тең?", ru: "По матрице из вопроса 231 чему равна полустепень захода $\\deg^-(v_3)$ третьей вершины?", options: [
+            "2",
+            "3",
+            "4",
+            "1",
+            "0"
+        ]},
+        { id: 240, kz: "231-сұрақтағы матрица бойынша 4-ші төбенің шығыс дәрежесі $\\deg^+(v_4)$ неге тең?", ru: "По матрице из вопроса 231 чему равна полустепень исхода $\\deg^+(v_4)$ четвёртой вершины?", options: [
+            "4",
+            "3",
+            "2",
+            "5",
+            "1"
+        ]},
+        { id: 241, kz: "231-сұрақтағы матрица бойынша 4-ші төбенің кіріс дәрежесі $\\deg^-(v_4)$ неге тең?", ru: "По матрице из вопроса 231 чему равна полустепень захода $\\deg^-(v_4)$ четвёртой вершины?", options: [
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+        ]},
+        { id: 242, kz: "231-сұрақтағы матрица бойынша 5-ші төбенің шығыс дәрежесі $\\deg^+(v_5)$ неге тең?", ru: "По матрице из вопроса 231 чему равна полустепень исхода $\\deg^+(v_5)$ пятой вершины?", options: [
+            "4",
+            "2",
+            "3",
+            "5",
+            "1"
+        ]},
+        { id: 243, kz: "231-сұрақтағы матрица бойынша 5-ші төбенің кіріс дәрежесі $\\deg^-(v_5)$ неге тең?", ru: "По матрице из вопроса 231 чему равна полустепень захода $\\deg^-(v_5)$ пятой вершины?", options: [
+            "2",
+            "4",
+            "3",
+            "1",
+            "0"
+        ]},
+        { id: 244, kz: "231-сұрақтағы матрица бойынша орграфтағы барлық доғалар саны нешеге тең?", ru: "По матрице из вопроса 231 сколько всего дуг в орграфе?", options: [
+            "14",
+            "12",
+            "15",
+            "10",
+            "16"
+        ]},
+        { id: 245, kz: "Гамильтондық цикл дегеніміз не?", ru: "Что такое гамильтонов цикл в графе?", options: [
+            "графтың барлық төбелерін дәл бір реттен басып өтетін қарапайым цикл / простой цикл, проходящий через каждую вершину графа ровно один раз",
+            "графтың барлық қабырғаларын дәл бір реттен басып өтетін цикл / цикл, проходящий по всем рёбрам графа ровно один раз",
+            "тек аспалы төбелерден тұратын жол / путь, состоящий только из висячих вершин",
+            "ұзындығы 1-ге тең цикл / цикл длины 1",
+            "орграфтың ілмегі / петля орграфа"
+        ]},
+        { id: 246, kz: "Орграфтың инциденттілік матрицасы $B(G)$ берілген. Графта неше төбе және неше доға бар?", ru: "Дана матрица инцидентности орграфа:<br>$$B(G) = \\begin{pmatrix} -1 & 1 & 0 & 0 & -1 \\\\ 0 & -1 & 0 & 1 & 0 \\\\ 0 & 0 & -1 & 0 & 1 \\\\ 1 & 0 & 1 & -1 & 0 \\end{pmatrix}$$<br>Сколько вершин и сколько дуг в орграфе?", options: [
+            "4 төбе, 5 доға / 4 вершины, 5 дуг",
+            "5 төбе, 4 доға / 5 вершин, 4 дуги",
+            "4 төбе, 4 доға / 4 вершины, 4 дуги",
+            "5 төбе, 5 доға / 5 вершин, 5 дуг",
+            "20 төбе, 10 доға / 20 вершин, 10 дуг"
+        ]},
+        { id: 247, kz: "246-сұрақтағы $B(G)$ инциденттілік матрицасы бойынша $e_1$ доғасы қай төбеден шығып, қай төбеге кіреді (мұнда $-1$ — басы, $+1$ — ұшы)?", ru: "По матрице инцидентности $B(G)$ из вопроса 246 из какой вершины выходит и в какую входит дуга $e_1$ (где $-1$ — начало, $+1$ — конец)?", options: [
+            "$v_1$-ден $v_4$-ке ($v_1 \\to v_4$) / из $v_1$ в $v_4$ ($v_1 \\to v_4$)",
+            "$v_4$-тен $v_1$-ге ($v_4 \\to v_1$) / из $v_4$ в $v_1$ ($v_4 \\to v_1$)",
+            "$v_1$-ден $v_2$-ге ($v_1 \\to v_2$) / из $v_1$ в $v_2$ ($v_1 \\to v_2$)",
+            "$v_2$-ден $v_3$-ке ($v_2 \\to v_3$) / из $v_2$ в $v_3$ ($v_2 \\to v_3$)",
+            "$v_3$-тен $v_4$-ке ($v_3 \\to v_4$) / из $v_3$ в $v_4$ ($v_3 \\to v_4$)"
+        ]},
+        { id: 248, kz: "246-сұрақтағы $B(G)$ матрицасы бойынша $e_2$ доғасы қай төбелерді қосады?", ru: "По матрице $B(G)$ из вопроса 246 какие вершины соединяет дуга $e_2$?", options: [
+            "$v_2 \\to v_1$",
+            "$v_1 \\to v_2$",
+            "$v_2 \\to v_4$",
+            "$v_3 \\to v_1$",
+            "$v_4 \\to v_2$"
+        ]},
+        { id: 249, kz: "246-сұрақтағы $B(G)$ матрицасы бойынша $e_3$ доғасы қай төбелерді қосады?", ru: "По матрице $B(G)$ из вопроса 246 какие вершины соединяет дуга $e_3$?", options: [
+            "$v_3 \\to v_4$",
+            "$v_4 \\to v_3$",
+            "$v_1 \\to v_3$",
+            "$v_2 \\to v_3$",
+            "$v_3 \\to v_2$"
+        ]},
+        { id: 250, kz: "246-сұрақтағы $B(G)$ матрицасы бойынша $e_4$ доғасы қай төбелерді қосады?", ru: "По матрице $B(G)$ из вопроса 246 какие вершины соединяет дуга $e_4$?", options: [
+            "$v_4 \\to v_2$",
+            "$v_2 \\to v_4$",
+            "$v_1 \\to v_4$",
+            "$v_3 \\to v_4$",
+            "$v_4 \\to v_1$"
+        ]},
+
+        // --- РАЗДЕЛ 6: Вопросы 251–300 (Матрицы графов, полные графы, ранг формул, сопряжённые функции, информационная безопасность) ---
+        { id: 251, kz: "246-сұрақтағы $B(G)$ матрицасы бойынша $e_5$ доғасы қай төбелерді қосады?", ru: "По матрице $B(G)$ из вопроса 246 какие вершины соединяет дуга $e_5$?<br>$$B(G) = \\begin{pmatrix} -1 & 1 & 0 & 0 & -1 \\\\ 0 & -1 & 0 & 1 & 0 \\\\ 0 & 0 & -1 & 0 & 1 \\\\ 1 & 0 & 1 & -1 & 0 \\end{pmatrix}$$", options: [
+            "$v_1 \\to v_3$",
+            "$v_3 \\to v_1$",
+            "$v_1 \\to v_4$",
+            "$v_2 \\to v_3$",
+            "$v_4 \\to v_3$"
+        ]},
+        { id: 252, kz: "246-сұрақтағы $B(G)$ матрицасы бойынша $v_1$ төбесінің жалпы дәрежесі $\\deg(v_1)$ неге тең?", ru: "По матрице $B(G)$ из вопроса 246 чему равна общая степень $\\deg(v_1)$ вершины $v_1$?", options: [
+            "3",
+            "2",
+            "1",
+            "4",
+            "5"
+        ]},
+        { id: 253, kz: "246-сұрақтағы $B(G)$ матрицасы бойынша $v_2$ төбесінің жалпы дәрежесі $\\deg(v_2)$ неге тең?", ru: "По матрице $B(G)$ из вопроса 246 чему равна общая степень $\\deg(v_2)$ вершины $v_2$?", options: [
+            "2",
+            "3",
+            "1",
+            "4",
+            "0"
+        ]},
+        { id: 254, kz: "246-сұрақтағы $B(G)$ матрицасы бойынша $v_3$ төбесінің жалпы дәрежесі $\\deg(v_3)$ неге тең?", ru: "По матрице $B(G)$ из вопроса 246 чему равна общая степень $\\deg(v_3)$ вершины $v_3$?", options: [
+            "2",
+            "3",
+            "1",
+            "4",
+            "0"
+        ]},
+        { id: 255, kz: "246-сұрақтағы $B(G)$ матрицасы бойынша $v_4$ төбесінің жалпы дәрежесі $\\deg(v_4)$ неге тең?", ru: "По матрице $B(G)$ из вопроса 246 чему равна общая степень $\\deg(v_4)$ вершины $v_4$?", options: [
+            "3",
+            "2",
+            "4",
+            "1",
+            "5"
+        ]},
+        { id: 256, kz: "Толық граф $K_n$ дегеніміз не?", ru: "Что такое полный граф $K_n$?", options: [
+            "$n$ төбесі бар және әрбір екі түрлі төбесі қабырғамен қосылған қарапайым граф / простой граф с $n$ вершинами, в котором каждые две различные вершины соединены ребром",
+            "қабырғалары мүлдем жоқ граф / граф без рёбер",
+            "циклдері жоқ байланысты граф / связный граф без циклов",
+            "тек екі төбесі бар граф / граф только с двумя вершинами",
+            "барлық төбелері оқшауланған граф / граф со всеми изолированными вершинами"
+        ]},
+        { id: 257, kz: "$n$ төбесі бар $K_n$ толық графының қабырғалар санының формуласы қайсы?", ru: "Какова формула числа рёбер полного графа $K_n$ с $n$ вершинами?", options: [
+            "$\\frac{n(n-1)}{2}$",
+            "$n(n-1)$",
+            "$n^2$",
+            "$2n$",
+            "$n - 1$"
+        ]},
+        { id: 258, kz: "$K_6$ толық графында неше қабырға бар?", ru: "Сколько рёбер в полном графе $K_6$?", options: [
+            "15",
+            "30",
+            "12",
+            "36",
+            "6"
+        ]},
+        { id: 259, kz: "$K_n$ толық графының әрбір төбесінің дәрежесі неге тең?", ru: "Чему равна степень каждой вершины полного графа $K_n$?", options: [
+            "$n - 1$",
+            "$n$",
+            "$n + 1$",
+            "$2n$",
+            "$\\frac{n}{2}$"
+        ]},
+        { id: 260, kz: "Ағаш (дерево) дегеніміз не?", ru: "Что такое дерево в теории графов?", options: [
+            "циклдері жоқ байланысты граф / связный граф без циклов",
+            "кемінде бір циклі бар граф / граф, содержащий хотя бы один цикл",
+            "толық граф / полный граф",
+            "байланыссыз граф / несвязный граф",
+            "әрбір төбесінің дәрежесі 3-ке тең граф / граф, степень каждой вершины которого равна 3"
+        ]},
+        { id: 261, kz: "$n$ төбесі бар кез келген ағаштың қабырғалар саны неге тең?", ru: "Чему равно число рёбер любого дерева с $n$ вершинами?", options: [
+            "$n - 1$",
+            "$n$",
+            "$n + 1$",
+            "$2n - 1$",
+            "$\\frac{n(n-1)}{2}$"
+        ]},
+        { id: 262, kz: "Ағашта 15 төбе бар болса, онда неше қабырға бар?", ru: "Если в дереве 15 вершин, сколько в нём рёбер?", options: [
+            "14",
+            "15",
+            "16",
+            "30",
+            "105"
+        ]},
+        { id: 263, kz: "Бірнеше ағаштан тұратын (циклдері жоқ) байланыссыз граф қалай аталады?", ru: "Как называется несвязный граф без циклов, состоящий из нескольких деревьев?", options: [
+            "орман (лес)",
+            "бұта (куст)",
+            "жұлдыз (звезда)",
+            "тор (решётка)",
+            "цикл (цикл)"
+        ]},
+        { id: 264, kz: "Екі үлесті граф (двудольный граф) дегеніміз не?", ru: "Что такое двудольный граф?", options: [
+            "төбелер жиыны екі қиылыспайтын $V_1, V_2$ бөлікке бөлінетін және әрбір қабырғасы $V_1$-дің төбесін $V_2$-нің төбесімен қосатын граф / граф, множество вершин которого разбито на два непересекающихся подмножества $V_1, V_2$, и каждое ребро соединяет вершину из $V_1$ с вершиной из $V_2$",
+            "тек екі төбесі бар граф / граф, имеющий только две вершины",
+            "тек екі қабырғасы бар граф / граф, имеющий только два ребра",
+            "барлық төбелерінің дәрежесі 2-ге тең граф / граф со степенями всех вершин, равными 2",
+            "ілмектері бар граф / граф с петлями"
+        ]},
+        { id: 265, kz: "Кениг теоремасы бойынша граф екі үлесті (двудольный) болады сонда және тек сонда, егер...", ru: "По теореме Кёнига граф является двудольным тогда и только тогда, когда...", options: [
+            "онда тақ ұзындықты циклдер болмаса / он не содержит циклов нечётной длины",
+            "онда жұп ұзындықты циклдер болмаса / он не содержит циклов чётной длины",
+            "ол толық граф болса / он является полным графом",
+            "оның барлық төбелері оқшауланған болса / все его вершины изолированы",
+            "оның хроматикалық саны 3-ке тең болса / его хроматическое число равно 3"
+        ]},
+        { id: 266, kz: "Толық екі үлесті граф $K_{m,n}$-де неше қабырға бар?", ru: "Сколько рёбер в полном двудольном графе $K_{m,n}$?", options: [
+            "$m \\cdot n$",
+            "$m + n$",
+            "$\\frac{m \\cdot n}{2}$",
+            "$m^n$",
+            "$2(m + n)$"
+        ]},
+        { id: 267, kz: "$K_{3,4}$ толық екі үлесті графында неше қабырға бар?", ru: "Сколько рёбер в полном двудольном графе $K_{3,4}$?", options: [
+            "12",
+            "7",
+            "21",
+            "14",
+            "6"
+        ]},
+        { id: 268, kz: "Планарлы (жазық) граф дегеніміз не?", ru: "Какой граф называется планарным?", options: [
+            "жазықтықта қабырғалары өзара қиылыспайтындай (тек төбелерде ғана кездесетіндей) етіп кескіндеуге болатын граф / граф, который можно изобразить на плоскости так, чтобы его рёбра не пересекались (кроме как в вершинах)",
+            "төбелері бір түзудің бойында жататын граф / граф, вершины которого лежат на одной прямой",
+            "қабырғалары жоқ граф / граф без рёбер",
+            "тек үшбұрыштардан тұратын граф / граф, состоящий только из треугольников",
+            "кез келген толық граф / любой полный граф"
+        ]},
+        { id: 269, kz: "Байланысты планарлы граф үшін Эйлер формуласы қалай жазылады (мұнда $V$ — төбелер, $E$ — қабырғалар, $F$ — жақтар саны)?", ru: "Как записывается формула Эйлера для связного планарного графа (где $V$ — вершины, $E$ — рёбра, $F$ — грани)?", options: [
+            "$V - E + F = 2$",
+            "$V + E - F = 2$",
+            "$V - E - F = 2$",
+            "$V + E + F = 2$",
+            "$V - E + F = 0$"
+        ]},
+        { id: 270, kz: "Понтрягин-Куратовский теоремасы бойынша планарлы емес ең кіші екі негізгі граф қайсылар?", ru: "Какие два минимальных непланарных графа фигурируют в теореме Понтрягина-Куратовского?", options: [
+            "$K_5$ және $K_{3,3}$",
+            "$K_4$ және $K_{2,2}$",
+            "$K_3$ және $K_{3,2}$",
+            "$K_6$ және $K_{2,3}$",
+            "$K_4$ және $K_5$"
+        ]},
+        { id: 271, kz: "Графтың хроматикалық саны $\\chi(G)$ дегеніміз не?", ru: "Что такое хроматическое число графа $\\chi(G)$?", options: [
+            "сыбайлас (көршілес) төбелер әртүрлі түске боялатындай етіп граф төбелерін бояуға қажетті ең аз түстер саны / наименьшее число цветов, необходимое для правильной раскраски вершин графа (смежные вершины разных цветов)",
+            "графтағы барлық төбелер саны / число всех вершин графа",
+            "графтағы циклдер саны / число циклов в графе",
+            "қабырғалардың ең үлкен салмағы / наибольший вес ребра",
+            "оқшауланған төбелер саны / число изолированных вершин"
+        ]},
+        { id: 272, kz: "$K_5$ толық графының хроматикалық саны неге тең?", ru: "Чему равно хроматическое число полного графа $K_5$?", options: [
+            "5",
+            "4",
+            "3",
+            "2",
+            "10"
+        ]},
+        { id: 273, kz: "Екі үлесті (бос емес) графтың хроматикалық саны неге тең?", ru: "Чему равно хроматическое число непустого двудольного графа?", options: [
+            "2",
+            "3",
+            "4",
+            "1",
+            "5"
+        ]},
+        { id: 274, kz: "Ағаштың (кемінде 2 төбесі бар) хроматикалық саны неге тең?", ru: "Чему равно хроматическое число дерева (имеющего не менее 2 вершин)?", options: [
+            "2",
+            "1",
+            "3",
+            "$n$",
+            "$n-1$"
+        ]},
+        { id: 275, kz: "Кез келген планарлы (жазық) графтың төбелерін дұрыс бояу үшін ең көбі неше түс жеткілікті (4 бояу теоремасы)?", ru: "Какое максимальное число цветов достаточно для правильной раскраски вершин любого планарного графа (теорема о четырёх красках)?", options: [
+            "4",
+            "3",
+            "5",
+            "6",
+            "2"
+        ]},
+        { id: 276, kz: "Қабырғаларына сандар (салмақтар) меншіктелген граф қалай аталады?", ru: "Как называется граф, рёбрам которого приписаны числа (веса)?", options: [
+            "салмақты (өлшенген) граф / взвешенный граф",
+            "толық граф / полный граф",
+            "екі үлесті граф / двудольный граф",
+            "планарлы граф / планарный граф",
+            "мультиграф / мультиграф"
+        ]},
+        { id: 277, kz: "Дейкстра алгоритмі не үшін қолданылады?", ru: "Для чего применяется алгоритм Дейкстры?", options: [
+            "теріс емес салмақты графта бір төбеден қалған төбелерге дейінгі ең қысқа жолдарды табу үшін / для нахождения кратчайших путей от одной вершины до всех остальных в графе с неотрицательными весами рёбер",
+            "графтың хроматикалық санын табу үшін / для нахождения хроматического числа графа",
+            "матрицаның анықтауышын есептеу үшін / для вычисления определителя матрицы",
+            "бульдік функцияны ықшамдау үшін / для упрощения булевой функции",
+            "жинақтардың қиылысуын табу үшін / для нахождения пересечения множеств"
+        ]},
+        { id: 278, kz: "Прим және Краскал алгоритмдері нені табу үшін қолданылады?", ru: "Для нахождения чего используются алгоритмы Прима и Краскала?", options: [
+            "салмақты байланысты графтың минималды қаңқалық ағашын (остовное дерево) / минимального остовного дерева взвешенного связного графа",
+            "эйлерлік циклді / эйлерова цикла",
+            "гамильтондық жолды / гамильтонова пути",
+            "матрицаның кері матрицасын / обратной матрицы",
+            "екі санның ЕҮОБ-ін / НОД двух чисел"
+        ]},
+        { id: 279, kz: "Логикалық формуланың рангісі (тереңдігі) дегеніміз не?", ru: "Что такое ранг (глубина) логической формулы?", options: [
+            "формуладағы логикалық амалдар (байланыстар) саны немесе ішкі формулалардың ену тереңдігі / число логических операций (связок) в формуле или глубина вложенности подформул",
+            "формуладағы айнымалылар саны / число переменных в формуле",
+            "ақиқаттық кестесіндегі жолдар саны / число строк в таблице истинности",
+            "тек жақшалар саны / только число скобок",
+            "әрқашан 1-ге тең сан / число, всегда равное 1"
+        ]},
+        { id: 280, kz: "$f(x_1, \\dots, x_n)$ бульдік функциясына екіжақты (сопряжённая / двойственная) $f^*$ функциясы қалай анықталады?", ru: "Как определяется двойственная (сопряжённая) функция $f^*$ к булевой функции $f(x_1, \\dots, x_n)$?", options: [
+            "$f^*(x_1, \\dots, x_n) = \\overline{f(\\overline{x_1}, \\dots, \\overline{x_n})}$",
+            "$f^*(x_1, \\dots, x_n) = f(\\overline{x_1}, \\dots, \\overline{x_n})$",
+            "$f^*(x_1, \\dots, x_n) = \\overline{f(x_1, \\dots, x_n)}$",
+            "$f^*(x_1, \\dots, x_n) = f(x_1, \\dots, x_n)$",
+            "$f^*(x_1, \\dots, x_n) = 1 - x_1$"
+        ]},
+        { id: 281, kz: "Конъюнкцияға ($x \\wedge y$) екіжақты (двойственная) функция қайсы?", ru: "Какая функция является двойственной к конъюнкции ($x \\wedge y$)?", options: [
+            "$x \\vee y$ (дизъюнкция)",
+            "$x \\wedge y$ (конъюнкция)",
+            "$x \\rightarrow y$ (импликация)",
+            "$x \\oplus y$ (модуль 2 бойынша қосу / сложение по модулю 2)",
+            "$\\neg x$"
+        ]},
+        { id: 282, kz: "Дизъюнкцияға ($x \\vee y$) екіжақты (двойственная) функция қайсы?", ru: "Какая функция является двойственной к дизъюнкции ($x \\vee y$)?", options: [
+            "$x \\wedge y$ (конъюнкция)",
+            "$x \\vee y$ (дизъюнкция)",
+            "$x \\leftrightarrow y$ (эквиваленттілік / эквивалентность)",
+            "$x \\mid y$ (Шеффер штрихы / штрих Шеффера)",
+            "$1$"
+        ]},
+        { id: 283, kz: "Екіжақтылық принципі (принцип двойственности) бойынша тең күшті формулаларда $\\wedge$ орнына $\\vee$, $\\vee$ орнына $\\wedge$, $0$ орнына $1$, $1$ орнына $0$ ауыстырса не болады?", ru: "Согласно принципу двойственности, что произойдёт, если в равносильных формулах заменить $\\wedge$ на $\\vee$, $\\vee$ на $\\wedge$, $0$ на $1$, $1$ на $0$?", options: [
+            "алынған жаңа формулалар да өзара тең күшті болады / полученные новые формулы также будут равносильны",
+            "формулалар қарама-қарсы болады / формулы станут противоположными",
+            "теңдік бұзылады / равносильность нарушится",
+            "әрқашан 0 шығады / всегда получится 0",
+            "әрқашан 1 шығады / всегда получится 1"
+        ]},
+        { id: 284, kz: "Берілген кесте бойынша $f(x, y)$ функциясына екіжақты $f^*(x, y)$ функциясының вектор-бағанын табыңыз:", ru: "По данной таблице найдите столбец значений двойственной функции $f^*(x, y)$:<table class='truth-table'><tr><th>x</th><th>y</th><th>f(x,y)</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>", options: [
+            "$(0, 1, 1, 1)$ (дизъюнкция)",
+            "$(0, 0, 0, 1)$ (конъюнкция)",
+            "$(1, 1, 1, 0)$ (Шеффер штрихы)",
+            "$(1, 0, 0, 0)$ (Пирс стрелкасы)",
+            "$(0, 1, 1, 0)$ (Жегалкин қосындысы)"
+        ]},
+        { id: 285, kz: "Транспонирленген инциденттілік матрицасы $(B(G))^T$ берілген. Оның жолдары нені білдіреді?", ru: "Дана транспонированная матрица инцидентности:<br>$$(B(G))^T = \\begin{pmatrix} -1 & 0 & 0 & 1 \\\\ 1 & -1 & 0 & 0 \\\\ 0 & 0 & -1 & 1 \\\\ 0 & 1 & 0 & -1 \\\\ -1 & 0 & 1 & 0 \\end{pmatrix}$$<br>Что обозначают строки этой транспонированной матрицы?", options: [
+            "графтың доғаларын (қабырғаларын) / дуги (рёбра) графа",
+            "графтың төбелерін / вершины графа",
+            "графтың циклдерін / циклы графа",
+            "графтың жақтарын / грани графа",
+            "оқшауланған төбелерді / изолированные вершины"
+        ]},
+        { id: 286, kz: "285-сұрақтағы $(B(G))^T$ матрицасы бойынша 1-ші доға ($e_1$) қай төбеден басталып, қай төбеде аяқталады?", ru: "По матрице $(B(G))^T$ из вопроса 285 из какой вершины выходит и в какой заканчивается 1-я дуга ($e_1$)?", options: [
+            "$v_1 \\to v_4$",
+            "$v_4 \\to v_1$",
+            "$v_1 \\to v_2$",
+            "$v_2 \\to v_4$",
+            "$v_3 \\to v_1$"
+        ]},
+        { id: 287, kz: "285-сұрақтағы $(B(G))^T$ матрицасы бойынша 2-ші доға ($e_2$) қай төбелерді байланыстырады?", ru: "По матрице $(B(G))^T$ из вопроса 285 какие вершины связывает 2-я дуга ($e_2$)?", options: [
+            "$v_2 \\to v_1$",
+            "$v_1 \\to v_2$",
+            "$v_2 \\to v_3$",
+            "$v_3 \\to v_4$",
+            "$v_4 \\to v_2$"
+        ]},
+        { id: 288, kz: "285-сұрақтағы $(B(G))^T$ матрицасы бойынша 3-ші доға ($e_3$) қай төбелерді байланыстырады?", ru: "По матрице $(B(G))^T$ из вопроса 285 какие вершины связывает 3-я дуга ($e_3$)?", options: [
+            "$v_3 \\to v_4$",
+            "$v_4 \\to v_3$",
+            "$v_1 \\to v_3$",
+            "$v_2 \\to v_4$",
+            "$v_3 \\to v_1$"
+        ]},
+        { id: 289, kz: "285-сұрақтағы $(B(G))^T$ матрицасы бойынша 4-ші доға ($e_4$) қай төбелерді байланыстырады?", ru: "По матрице $(B(G))^T$ из вопроса 285 какие вершины связывает 4-я дуга ($e_4$)?", options: [
+            "$v_4 \\to v_2$",
+            "$v_2 \\to v_4$",
+            "$v_1 \\to v_4$",
+            "$v_3 \\to v_2$",
+            "$v_4 \\to v_3$"
+        ]},
+        { id: 290, kz: "285-сұрақтағы $(B(G))^T$ матрицасы бойынша 5-ші доға ($e_5$) қай төбелерді байланыстырады?", ru: "По матрице $(B(G))^T$ из вопроса 285 какие вершины связывает 5-я дуга ($e_5$)?", options: [
+            "$v_1 \\to v_3$",
+            "$v_3 \\to v_1$",
+            "$v_2 \\to v_3$",
+            "$v_4 \\to v_1$",
+            "$v_1 \\to v_2$"
+        ]},
+        { id: 291, kz: "Ақпараттық қауіпсіздіктегі симметриялық шифрлау дегеніміз не?", ru: "Что такое симметричное шифрование в информационной безопасности?", options: [
+            "шифрлау және дешифрлау үшін бір ғана құпия кілт қолданылатын әдіс / метод, при котором для шифрования и расшифрования используется один и тот же секретный ключ",
+            "екі түрлі кілт (ашық және жабық) қолданылатын әдіс / метод, использующий два разных ключа (открытый и закрытый)",
+            "кілтсіз шифрлау әдісі / метод шифрования без ключа",
+            "тек хэш-функцияларды қолдану / использование только хэш-функций",
+            "ақпаратты жою әдісі / метод уничтожения информации"
+        ]},
+        { id: 292, kz: "Асимметриялық шифрлауда (мысалы, RSA алгоритмінде) неше кілт қолданылады?", ru: "Сколько ключей используется в асимметричном шифровании (например, в алгоритме RSA)?", options: [
+            "2 кілт: ашық кілт (public key) және жабық кілт (private key) / 2 ключа: открытый (public key) и закрытый (private key)",
+            "1 ортақ құпия кілт / 1 общий секретный ключ",
+            "3 кілт / 3 ключа",
+            "кілт қолданылмайды / ключи не используются",
+            "5 кілт / 5 ключей"
+        ]},
+        { id: 293, kz: "Ағындық шифрлауда (гаммирование) ашық мәтін $M$ мен кілт гаммасы $K$ қандай логикалық амал арқылы біріктіріледі?", ru: "С помощью какой логической операции в потоковом шифровании (гаммировании) объединяются открытый текст $M$ и гамма ключа $K$?", options: [
+            "модуль 2 бойынша қосу ($M \\oplus K$, XOR) / сложение по модулю 2 ($M \\oplus K$, XOR)",
+            "конъюнкция ($M \\wedge K$) / конъюнкция ($M \\wedge K$)",
+            "дизъюнкция ($M \\vee K$) / дизъюнкция ($M \\vee K$)",
+            "импликация ($M \\rightarrow K$) / импликация ($M \\rightarrow K$)",
+            "Шеффер штрихы ($M \\mid K$) / штрих Шеффера ($M \\mid K$)"
+        ]},
+        { id: 294, kz: "Егер шифрмәтін $C = M \\oplus K$ болса, дешифрлау (ашық мәтін $M$-ді қалпына келтіру) формуласы қайсы?", ru: "Если шифротекст $C = M \\oplus K$, какова формула расшифрования (восстановления открытого текста $M$)?", options: [
+            "$M = C \\oplus K$",
+            "$M = C \\wedge K$",
+            "$M = C \\vee K$",
+            "$M = \\neg(C \\oplus K)$",
+            "$M = C \\rightarrow K$"
+        ]},
+        { id: 295, kz: "Хэш-функциялардың ақпараттық қауіпсіздіктегі негізгі қасиеті қандай?", ru: "Каково основное свойство криптографических хэш-функций в информационной безопасности?", options: [
+            "біржақтылық (хэш-мән бойынша бастапқы хабарламаны қалпына келтіру мүмкін еместігі) / однонаправленность (невозможность восстановления исходного сообщения по хэш-значению)",
+            "кері айналдыру оңайлығы / лёгкость обратимости",
+            "кілтсіз дешифрлау мүмкіндігі / возможность расшифрования без ключа",
+            "хабарлама ұзындығын ұлғайту / увеличение длины сообщения",
+            "барлық хабарламалар үшін бірдей мән беру / выдача одинакового значения для всех сообщений"
+        ]},
+        { id: 296, kz: "RSA криптожүйесінің қауіпсіздігі қандай математикалық есептің күрделілігіне негізделген?", ru: "На вычислительной сложности какой математической задачи основана безопасность криптосистемы RSA?", options: [
+            "үлкен бүтін сандарды жай көбейткіштерге жіктеу (факторизация) / разложение больших целых чисел на простые множители (факторизация)",
+            "сызықтық теңдеулер жүйесін шешу / решение систем линейных уравнений",
+            "квадрат теңдеудің түбірлерін табу / нахождение корней квадратного уравнения",
+            "матрицаларды қосу / сложение матриц",
+            "екі санның ЕҮОБ-ін табу / нахождение НОД двух чисел"
+        ]},
+        { id: 297, kz: "Ақпараттық қауіпсіздіктің негізгі үш қағидаты (CIA триадасы) қандай?", ru: "Каковы три основных принципа информационной безопасности (триада CIA)?", options: [
+            "құпиялылық, тұтастық, қолжетімділік / конфиденциальность, целостность, доступность",
+            "жылдамдық, арзандық, қарапайымдылық / скорость, дешевизна, простота",
+            "қосу, азайту, көбейту / сложение, вычитание, умножение",
+            "шифрлау, көшіру, жою / шифрование, копирование, удаление",
+            "рефлексивтілік, симметриялылық, транзитивтілік / рефлексивность, симметричность, транзитивность"
+        ]},
+        { id: 298, kz: "Электрондық цифрлық қолтаңба (ЭЦҚ / ЭЦП) нені қамтамасыз етеді?", ru: "Что обеспечивает электронная цифровая подпись (ЭЦП)?", options: [
+            "құжаттың тұтастығын және авторының түпнұсқалығын (аутентификациясын) / целостность документа и подлинность (аутентификацию) его автора",
+            "тек файлдың өлшемін кішірейтуді / только уменьшение размера файла",
+            "интернет жылдамдығын арттыруды / увеличение скорости интернета",
+            "компьютерді вирустардан тазартуды / очистку компьютера от вирусов",
+            "парольдерді автоматты түрде жоюды / автоматическое удаление паролей"
+        ]},
+        { id: 299, kz: "Дискретті математикадағы «коллазия» (хэш-коллазия) ұғымы нені білдіреді?", ru: "Что означает понятие «коллизия» (хэш-коллизия) в дискретной математике и криптографии?", options: [
+            "екі түрлі кіріс хабарламасы үшін бірдей хэш-мәннің алынуы ($H(x_1) = H(x_2), x_1 \\ne x_2$) / получение одинакового хэш-значения для двух различных входных сообщений ($H(x_1) = H(x_2), x_1 \\ne x_2$)",
+            "бірдей хабарламалар үшін әртүрлі мән алынуы / получение разных значений для одинаковых сообщений",
+            "хэш-мәннің нөлге тең болуы / равенство хэш-значения нулю",
+            "кілттің жоғалуы / потеря ключа",
+            "желінің үзілуі / разрыв сети"
+        ]},
+        { id: 300, kz: "Математикалық логика мен дискретті математика қай салалардың теориялық негізі болып табылады?", ru: "Теоретической основой каких областей являются математическая логика и дискретная математика?", options: [
+            "информатика, бағдарламалау, алгоритмдер теориясы, жасанды интеллект және ақпараттық қауіпсіздік / информатика, программирование, теория алгоритмов, искусственный интеллект и информационная безопасность",
+            "тек органикалық химия / только органическая химия",
+            "тек геология және минералогия / только геология и минералогия",
+            "тек ботаника / только ботаника",
+            "тек археология / только археология"
+        ]}
+    ];
+
+    // =========================================================================
+    // КОНФИГУРАЦИЯ РАЗДЕЛОВ И СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    // =========================================================================
+    const SECTIONS = [
+        { id: 0, title: "Раздел 1", subtitle: "Вопросы 1 – 50", topic: "Теория множеств и основы комбинаторики", start: 0, end: 50 },
+        { id: 1, title: "Раздел 2", subtitle: "Вопросы 51 – 100", topic: "Логические формулы, законы де Моргана, СДНФ/СКНФ", start: 50, end: 100 },
+        { id: 2, title: "Раздел 3", subtitle: "Вопросы 101 – 150", topic: "Перестановки, сочетания, таблицы истинности", start: 100, end: 150 },
+        { id: 3, title: "Раздел 4", subtitle: "Вопросы 151 – 200", topic: "Комбинаторные задачи, предикаты, отношения", start: 150, end: 200 },
+        { id: 4, title: "Раздел 5", subtitle: "Вопросы 201 – 250", topic: "Теория графов, матрицы смежности и инцидентности", start: 200, end: 250 },
+        { id: 5, title: "Раздел 6", subtitle: "Вопросы 251 – 300", topic: "Матрицы графов, полные графы, инф. безопасность", start: 250, end: 300 },
+        { id: 6, title: "Экзаменационный марафон", subtitle: "Все 300 вопросов (Рандом)", topic: "Полный банк вопросов МЛжДМ", start: 0, end: 300, isMarathon: true }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    // Отдельный ключ localStorage для МЛжДМ 2026
+    const STORAGE_KEY_PROGRESS = 'mlidm_2026_progress';
+    const STORAGE_KEY_SHUFFLE = 'mlidm_2026_shuffle_opts';
+    const STORAGE_KEY_THEME = 'mlidm_2026_theme';
+
+    let progressData = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '{}');
+    let shuffleOptionsEnabled = JSON.parse(localStorage.getItem(STORAGE_KEY_SHUFFLE) ?? 'true');
+    let isNavCollapsed = false;
+
+    let currentSession = {
+        sectionId: 0,
+        title: "",
+        questions: [],
+        currentIndex: 0
+    };
+
+    // =========================================================================
+    // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (Алгоритм Фишера-Йейтса и KaTeX)
+    // =========================================================================
+    function fisherYatesShuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function renderMath(element) {
+        if (window.renderMathInElement) {
+            try {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false }
+                    ],
+                    throwOnError: false
+                });
+            } catch (e) {
+                console.warn("KaTeX render fallback:", e);
+            }
+        }
+    }
+
+    function saveProgress() {
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressData));
+    }
+
+    // =========================================================================
+    // ТЕМА И НАСТРОЙКИ
+    // =========================================================================
+    function initTheme() {
+        const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+        document.getElementById('shuffleOptionsToggle').checked = shuffleOptionsEnabled;
+    }
+
+    function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+    }
+
+    function toggleShuffleOptions(checked) {
+        shuffleOptionsEnabled = checked;
+        localStorage.setItem(STORAGE_KEY_SHUFFLE, JSON.stringify(checked));
+        if (!document.getElementById('quizView').classList.contains('hidden')) {
+            const item = currentSession.questions[currentSession.currentIndex];
+            if (item && item.selectedOrigIdx === null) {
+                item.optionOrder = checked ? fisherYatesShuffle([0, 1, 2, 3, 4]) : [0, 1, 2, 3, 4];
+                renderCurrentQuestion();
+            }
+        }
+    }
+
+    // =========================================================================
+    // ГЛАВНЫЙ ЭКРАН (СПИСОК РАЗДЕЛОВ И ОБЩАЯ СТАТИСТИКА)
+    // =========================================================================
+    function renderHome() {
+        const grid = document.getElementById('sectionsGrid');
+        grid.innerHTML = '';
+
+        // Общая статистика
+        const allIds = Object.keys(progressData);
+        const totalCorrect = allIds.filter(id => progressData[id].isCorrect === true).length;
+        const mistakeIds = allIds.filter(id => progressData[id].isCorrect === false);
+
+        const overallPercent = Math.round((totalCorrect / QUESTIONS_DB.length) * 100);
+        document.getElementById('overallMasteredCount').textContent = totalCorrect;
+        document.getElementById('overallMasteredPercent').textContent = `${overallPercent}%`;
+        document.getElementById('overallProgressBar').style.width = `${overallPercent}%`;
+
+        // Кнопка работы над ошибками
+        const globalMistakesBtn = document.getElementById('globalMistakesBtn');
+        if (mistakeIds.length > 0) {
+            globalMistakesBtn.classList.remove('hidden');
+            document.getElementById('globalMistakesCount').textContent = mistakeIds.length;
+        } else {
+            globalMistakesBtn.classList.add('hidden');
+        }
+
+        // Отрисовка 6 разделов по 50 вопросов
+        SECTIONS.slice(0, 6).forEach(sec => {
+            const secQuestions = QUESTIONS_DB.slice(sec.start, sec.end);
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            secQuestions.forEach(q => {
+                if (progressData[q.id]) {
+                    if (progressData[q.id].isCorrect) correctCount++;
+                    else wrongCount++;
+                }
+            });
+
+            const answeredCount = correctCount + wrongCount;
+            const percent = Math.round((correctCount / secQuestions.length) * 100);
+
+            const card = document.createElement('div');
+            card.className = "bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-500 transition-all flex flex-col justify-between gap-4";
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${sec.subtitle}</span>
+                        <span class="text-xs font-medium text-slate-500">${answeredCount} / 50</span>
+                    </div>
+                    <h4 class="text-lg font-bold mt-1">${sec.title}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${sec.topic}</p>
+                    
+                    <!-- Полоска прогресса -->
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden mt-3">
+                        <div class="bg-emerald-500 h-full transition-all duration-300" style="width: ${percent}%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-500 mt-1.5">
+                        <span>Верно: <strong class="text-emerald-600 dark:text-emerald-400">${correctCount}</strong> (${percent}%)</span>
+                        <span>Ошибок: <strong class="text-rose-600 dark:text-rose-400">${wrongCount}</strong></span>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button onclick="startSection(${sec.id}, false)" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+                        По порядку
+                    </button>
+                    <button onclick="startSection(${sec.id}, true)" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors" title="Перемешать вопросы раздела">
+                        Рандом
+                    </button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function goHome() {
+        document.getElementById('quizView').classList.add('hidden');
+        document.getElementById('summaryView').classList.add('hidden');
+        document.getElementById('homeView').classList.remove('hidden');
+        renderHome();
+    }
+
+    // =========================================================================
+    // ЗАПУСК ТЕСТА / РАЗДЕЛА / РАБОТЫ НАД ОШИБКАМИ
+    // =========================================================================
+    function startSection(sectionId, shuffleQuestions = false) {
+        const sec = SECTIONS[sectionId];
+        let rawList = QUESTIONS_DB.slice(sec.start, sec.end);
+
+        if (sec.isMarathon || shuffleQuestions) {
+            rawList = fisherYatesShuffle(rawList);
+        }
+
+        setupSession(sec.id, sec.isMarathon ? "Экзаменационный марафон (300 вопросов)" : `${sec.title} (${sec.subtitle})`, rawList);
+    }
+
+    function startGlobalMistakes() {
+        const mistakeIds = new Set(Object.keys(progressData).filter(id => progressData[id].isCorrect === false).map(Number));
+        const rawList = fisherYatesShuffle(QUESTIONS_DB.filter(q => mistakeIds.has(q.id)));
+        if (rawList.length === 0) return;
+        setupSession(-1, `Работа над ошибками (${rawList.length} вопр.)`, rawList);
+    }
+
+    function setupSession(sectionId, title, rawQuestionsList) {
+        currentSession = {
+            sectionId: sectionId,
+            title: title,
+            questions: rawQuestionsList.map(q => ({
+                q: q,
+                optionOrder: shuffleOptionsEnabled ? fisherYatesShuffle([0, 1, 2, 3, 4]) : [0, 1, 2, 3, 4],
+                selectedOrigIdx: null
+            })),
+            currentIndex: 0
+        };
+
+        document.getElementById('homeView').classList.add('hidden');
+        document.getElementById('summaryView').classList.add('hidden');
+        document.getElementById('quizView').classList.remove('hidden');
+
+        document.getElementById('quizSectionTitle').textContent = title;
+        document.getElementById('totalQuestionsNum').textContent = currentSession.questions.length;
+
+        renderNavGrid();
+        renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // ОТРИСОВКА ТЕКУЩЕГО ВОПРОСА И ОБРАБОТКА ОТВЕТА
+    // =========================================================================
+    function renderCurrentQuestion() {
+        const idx = currentSession.currentIndex;
+        const total = currentSession.questions.length;
+        const item = currentSession.questions[idx];
+        const q = item.q;
+
+        document.getElementById('currentQuestionNum').textContent = idx + 1;
+        document.getElementById('originalQuestionBadge').textContent = `№ ${q.id}`;
+
+        const correctCount = currentSession.questions.filter(x => x.selectedOrigIdx === 0).length;
+        const wrongCount = currentSession.questions.filter(x => x.selectedOrigIdx !== null && x.selectedOrigIdx !== 0).length;
+        const answeredCount = correctCount + wrongCount;
+
+        document.getElementById('statCorrect').textContent = correctCount;
+        document.getElementById('statWrong').textContent = wrongCount;
+        document.getElementById('quizProgressBar').style.width = `${(answeredCount / total) * 100}%`;
+
+        // Билингвальный текст вопроса (Каз + Рус)
+        const qContainer = document.getElementById('questionTextContainer');
+        qContainer.innerHTML = `
+            <div class="font-medium text-slate-800 dark:text-slate-100">${q.kz}</div>
+            <div class="text-slate-600 dark:text-slate-300 text-base border-l-2 border-indigo-400 pl-3">${q.ru}</div>
+        `;
+        renderMath(qContainer);
+
+        // Варианты ответов A–E
+        const optsContainer = document.getElementById('optionsContainer');
+        optsContainer.innerHTML = '';
+
+        item.optionOrder.forEach((origIdx, displayPos) => {
+            const btn = document.createElement('button');
+            const letter = LETTERS[displayPos];
+            const isAnswered = item.selectedOrigIdx !== null;
+            const isThisSelected = item.selectedOrigIdx === origIdx;
+            const isThisCorrect = origIdx === 0; // Исходный вариант a) всегда индекс 0
+
+            let stateClasses = "border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30";
+            let badgeClasses = "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600";
+
+            if (isAnswered) {
+                if (isThisCorrect) {
+                    stateClasses = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100 ring-1 ring-emerald-500";
+                    badgeClasses = "bg-emerald-600 text-white border-emerald-600";
+                } else if (isThisSelected && !isThisCorrect) {
+                    stateClasses = "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100 ring-1 ring-rose-500";
+                    badgeClasses = "bg-rose-600 text-white border-rose-600";
+                } else {
+                    stateClasses = "border-slate-200 dark:border-slate-800 opacity-60";
+                }
+            }
+
+            btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3.5 ${stateClasses}`;
+            btn.disabled = isAnswered;
+            btn.onclick = () => selectOption(origIdx);
+
+            btn.innerHTML = `
+                <span class="w-7 h-7 rounded-lg border flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ${badgeClasses}">
+                    ${letter}
+                </span>
+                <div class="flex-1 text-sm sm:text-base overflow-x-auto">${q.options[origIdx]}</div>
+            `;
+            optsContainer.appendChild(btn);
+        });
+        renderMath(optsContainer);
+
+        // Кнопки управления
+        document.getElementById('prevQuestionBtn').disabled = idx === 0;
+        const nextBtn = document.getElementById('nextQuestionBtn');
+        const finishBtn = document.getElementById('finishSectionBtn');
+
+        if (idx === total - 1) {
+            nextBtn.classList.add('hidden');
+            finishBtn.classList.remove('hidden');
+        } else {
+            nextBtn.classList.remove('hidden');
+            if (answeredCount === total) {
+                finishBtn.classList.remove('hidden');
+            } else {
+                finishBtn.classList.add('hidden');
+            }
+        }
+
+        updateNavGridHighlight();
+    }
+
+    function selectOption(origIdx) {
+        const item = currentSession.questions[currentSession.currentIndex];
+        if (item.selectedOrigIdx !== null) return;
+
+        item.selectedOrigIdx = origIdx;
+        const isCorrect = (origIdx === 0);
+
+        progressData[item.q.id] = { isCorrect: isCorrect };
+        saveProgress();
+
+        renderCurrentQuestion();
+    }
+
+    function nextQuestion() {
+        if (currentSession.currentIndex < currentSession.questions.length - 1) {
+            currentSession.currentIndex++;
+            renderCurrentQuestion();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentSession.currentIndex > 0) {
+            currentSession.currentIndex--;
+            renderCurrentQuestion();
+        }
+    }
+
+    function jumpToQuestion(index) {
+        currentSession.currentIndex = index;
+        renderCurrentQuestion();
+    }
+
+    function shuffleCurrentSection() {
+        currentSession.questions = fisherYatesShuffle(currentSession.questions);
+        currentSession.currentIndex = 0;
+        renderNavGrid();
+        renderCurrentQuestion();
+    }
+
+    function resetCurrentSection() {
+        currentSession.questions.forEach(item => {
+            item.selectedOrigIdx = null;
+            item.optionOrder = shuffleOptionsEnabled ? fisherYatesShuffle([0, 1, 2, 3, 4]) : [0, 1, 2, 3, 4];
+            delete progressData[item.q.id];
+        });
+        saveProgress();
+        currentSession.currentIndex = 0;
+        renderNavGrid();
+        renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // НАВИГАЦИОННАЯ СЕТКА ПО ВОПРОСАМ (СВОРАЧИВАЕМАЯ)
+    // =========================================================================
+    function toggleNavGridCollapse() {
+        isNavCollapsed = !isNavCollapsed;
+        const grid = document.getElementById('questionNavGrid');
+        const chevron = document.getElementById('navChevron');
+        if (isNavCollapsed) {
+            grid.classList.add('hidden');
+            chevron.classList.add('-rotate-90');
+        } else {
+            grid.classList.remove('hidden');
+            chevron.classList.remove('-rotate-90');
+        }
+    }
+
+    function renderNavGrid() {
+        const grid = document.getElementById('questionNavGrid');
+        grid.innerHTML = '';
+
+        currentSession.questions.forEach((item, idx) => {
+            const btn = document.createElement('button');
+            btn.id = `nav-btn-${idx}`;
+            btn.textContent = idx + 1;
+            btn.onclick = () => jumpToQuestion(idx);
+            btn.className = "h-8 rounded-lg text-xs font-semibold border transition-all flex items-center justify-center";
+            grid.appendChild(btn);
+        });
+        updateNavGridHighlight();
+    }
+
+    function updateNavGridHighlight() {
+        currentSession.questions.forEach((item, idx) => {
+            const btn = document.getElementById(`nav-btn-${idx}`);
+            if (!btn) return;
+
+            const isCurrent = idx === currentSession.currentIndex;
+            let classes = "h-8 rounded-lg text-xs font-semibold border transition-all flex items-center justify-center ";
+
+            if (item.selectedOrigIdx === 0) {
+                classes += "bg-emerald-500 text-white border-emerald-600 ";
+            } else if (item.selectedOrigIdx !== null) {
+                classes += "bg-rose-500 text-white border-rose-600 ";
+            } else {
+                classes += "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400 ";
+            }
+
+            if (isCurrent) {
+                classes += "ring-2 ring-indigo-600 dark:ring-indigo-400 scale-105 z-10";
+            }
+
+            btn.className = classes;
+        });
+    }
+
+    // =========================================================================
+    // ЭКРАН ИТОГОВ И РАБОТА НАД ОШИБКАМИ
+    // =========================================================================
+    function showSummary() {
+        document.getElementById('quizView').classList.add('hidden');
+        document.getElementById('summaryView').classList.remove('hidden');
+
+        const total = currentSession.questions.length;
+        const correct = currentSession.questions.filter(x => x.selectedOrigIdx === 0).length;
+        const wrongItems = currentSession.questions.filter(x => x.selectedOrigIdx !== null && x.selectedOrigIdx !== 0);
+        const wrong = wrongItems.length;
+        const percent = Math.round((correct / total) * 100);
+
+        document.getElementById('summaryPercent').textContent = `${percent}%`;
+        document.getElementById('summaryTitle').textContent = currentSession.title;
+        document.getElementById('summarySubtitle').textContent = `Верных ответов: ${correct} из ${total}`;
+        document.getElementById('sumTotal').textContent = total;
+        document.getElementById('sumCorrect').textContent = correct;
+        document.getElementById('sumWrong').textContent = wrong;
+
+        const practiceMistakesBtn = document.getElementById('practiceSectionMistakesBtn');
+        const mistakesContainer = document.getElementById('mistakesReviewContainer');
+        const mistakesList = document.getElementById('mistakesList');
+
+        if (wrong > 0) {
+            practiceMistakesBtn.classList.remove('hidden');
+            mistakesContainer.classList.remove('hidden');
+            mistakesList.innerHTML = '';
+
+            wrongItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "bg-white dark:bg-slate-900 rounded-2xl p-5 border border-rose-200 dark:border-rose-900/60 shadow-sm space-y-2";
+                div.innerHTML = `
+                    <div class="text-xs font-semibold text-slate-400">Вопрос №${item.q.id}</div>
+                    <div class="font-medium text-sm sm:text-base">${item.q.kz}</div>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${item.q.ru}</div>
+                    <div class="pt-2 space-y-1 text-sm">
+                        <div class="text-rose-600 dark:text-rose-400">✕ Ваш ответ: <strong>${item.q.options[item.selectedOrigIdx]}</strong></div>
+                        <div class="text-emerald-600 dark:text-emerald-400">✓ Правильный ответ: <strong>${item.q.options[0]}</strong></div>
+                    </div>
+                `;
+                mistakesList.appendChild(div);
+            });
+            renderMath(mistakesList);
+        } else {
+            practiceMistakesBtn.classList.add('hidden');
+            mistakesContainer.classList.add('hidden');
+        }
+    }
+
+    function practiceSectionMistakes() {
+        const wrongRaw = currentSession.questions
+            .filter(x => x.selectedOrigIdx !== null && x.selectedOrigIdx !== 0)
+            .map(x => x.q);
+        if (wrongRaw.length === 0) return;
+        setupSession(-1, `Работа над ошибками: ${currentSession.title}`, fisherYatesShuffle(wrongRaw));
+    }
+
+    function restartCurrentSection() {
+        if (currentSession.sectionId >= 0) {
+            startSection(currentSession.sectionId, true);
+        } else {
+            const raw = fisherYatesShuffle(currentSession.questions.map(x => x.q));
+            setupSession(-1, currentSession.title, raw);
+        }
+    }
+
+    // =========================================================================
+    // КЛАВИАТУРНЫЕ СОКРАЩЕНИЯ (1–5 / A–E, стрелки, Enter)
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('quizView').classList.contains('hidden')) return;
+        if (!document.getElementById('resetModal').classList.contains('hidden')) return;
+
+        const key = e.key.toLowerCase();
+        const item = currentSession.questions[currentSession.currentIndex];
+        if (!item) return;
+
+        const map = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3, '5': 4, 'e': 4 };
+        if (key in map && item.selectedOrigIdx === null) {
+            e.preventDefault();
+            const displayPos = map[key];
+            if (displayPos < item.optionOrder.length) {
+                selectOption(item.optionOrder[displayPos]);
+            }
+        } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && item.selectedOrigIdx !== null)) {
+            if (currentSession.currentIndex < currentSession.questions.length - 1) {
+                e.preventDefault();
+                nextQuestion();
+            }
+        } else if (e.key === 'ArrowLeft') {
+            if (currentSession.currentIndex > 0) {
+                e.preventDefault();
+                prevQuestion();
+            }
+        }
+    });
+
+    // =========================================================================
+    // СБРОС ВСЕГО ПРОГРЕССА (МОДАЛЬНОЕ ОКНО)
+    // =========================================================================
+    function openResetModal() {
+        const modal = document.getElementById('resetModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+        const modal = document.getElementById('resetModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    function confirmResetAll() {
+        progressData = {};
+        saveProgress();
+        closeResetModal();
+        renderHome();
+    }
+
+    // Инициализация при загрузке
+    window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        renderHome();
+    });
+    </script>
+</body>
+</html>
